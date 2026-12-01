@@ -185,6 +185,22 @@ const (
 
 ```go
 const (
+	ResetUnknown	ResetCause	= iota
+	ResetPowerOn
+	ResetSoftware
+	ResetWatchdog
+	ResetBrownout
+	ResetDeepSleep
+	ResetDebug
+	ResetExternal
+	ResetOther
+)
+```
+
+
+
+```go
+const (
 	Mode0	= 0
 	Mode1	= 1
 	Mode2	= 2
@@ -234,6 +250,27 @@ var (
 
 
 ```go
+var I2C0 = &I2C{
+	srReg:	avr.TWSR,
+	brReg:	avr.TWBR,
+	crReg:	avr.TWCR,
+	drReg:	avr.TWDR,
+	srPS0:	avr.TWSR_TWPS0,
+	srPS1:	avr.TWSR_TWPS1,
+	crEN:	avr.TWCR_TWEN,
+	crINT:	avr.TWCR_TWINT,
+	crSTO:	avr.TWCR_TWSTO,
+	crEA:	avr.TWCR_TWEA,
+	crSTA:	avr.TWCR_TWSTA,
+	sda:	twi0SDA,
+	scl:	twi0SCL,
+}
+```
+
+I2C0 is the TWI peripheral. The atmega328pb also has I2C1.
+
+
+```go
 var DefaultUART = UART0
 ```
 
@@ -261,35 +298,6 @@ UART
 
 
 ```go
-var (
-	Timer0	= PWM{0}	// 8 bit timer for PD5 and PD6
-	Timer1	= PWM{1}	// 16 bit timer for PB1 and PB2
-	Timer2	= PWM{2}	// 8 bit timer for PB3 and PD3
-)
-```
-
-
-
-```go
-var I2C0 = &I2C{
-	srReg:	avr.TWSR,
-	brReg:	avr.TWBR,
-	crReg:	avr.TWCR,
-	drReg:	avr.TWDR,
-	srPS0:	avr.TWSR_TWPS0,
-	srPS1:	avr.TWSR_TWPS1,
-	crEN:	avr.TWCR_TWEN,
-	crINT:	avr.TWCR_TWINT,
-	crSTO:	avr.TWCR_TWSTO,
-	crEA:	avr.TWCR_TWEA,
-	crSTA:	avr.TWCR_TWSTA,
-}
-```
-
-I2C0 is the only I2C interface on most AVRs.
-
-
-```go
 var SPI0 = &SPI{
 	spcr:	avr.SPCR,
 	spdr:	avr.SPDR,
@@ -306,14 +314,24 @@ var SPI0 = &SPI{
 	spsrI2X:	avr.SPSR_SPI2X,
 	spsrSPIF:	avr.SPSR_SPIF,
 
-	sck:	PB5,
-	sdo:	PB3,
-	sdi:	PB4,
-	cs:	PB2,
+	sck:	spi0SCK,
+	sdo:	spi0SDO,
+	sdi:	spi0SDI,
+	cs:	spi0CS,
 }
 ```
 
-SPI configuration
+SPI0 is the SPI peripheral. The atmega328pb also has SPI1.
+
+
+```go
+var (
+	Timer0	= PWM{0}	// 8 bit timer for PD5 and PD6
+	Timer1	= PWM{1}	// 16 bit timer for PB1 and PB2
+	Timer2	= PWM{2}	// 8 bit timer for PB3 and PD3
+)
+```
+
 
 
 ```go
@@ -442,6 +460,48 @@ value of each parameter will use the peripheral's default settings.
 
 
 
+## type BlockDevice
+
+```go
+type BlockDevice interface {
+	// ReadAt reads the given number of bytes from the block device.
+	io.ReaderAt
+
+	// WriteAt writes the given number of bytes to the block device.
+	//
+	// This interface directly writes data to the underlying block device.
+	// Different kinds of devices have different requirements: most can only
+	// write data after the page has been erased, and many can only write data
+	// with specific alignment (such as 4-byte alignment).
+	io.WriterAt
+
+	// Size returns the number of bytes in this block device.
+	Size() int64
+
+	// WriteBlockSize returns the block size in which data can be written to
+	// memory. It can be used by a client to optimize writes, non-aligned writes
+	// should always work correctly.
+	WriteBlockSize() int64
+
+	// EraseBlockSize returns the smallest erasable area on this particular chip
+	// in bytes. This is used for the block size in EraseBlocks.
+	// It must be a power of two, and may be as small as 1. A typical size is 4096.
+	EraseBlockSize() int64
+
+	// EraseBlocks erases the given number of blocks. An implementation may
+	// transparently coalesce ranges of blocks into larger bundles if the chip
+	// supports this. The start and len parameters are in block numbers, use
+	// EraseBlockSize to map addresses to blocks.
+	EraseBlocks(start, len int64) error
+}
+```
+
+BlockDevice is a raw storage device, such as on-chip flash or a RAM disk.
+
+
+
+
+
 ## type I2C
 
 ```go
@@ -458,6 +518,9 @@ type I2C struct {
 	crSTO	byte
 	crEA	byte
 	crSTA	byte
+
+	sda	Pin
+	scl	Pin
 }
 ```
 
@@ -506,6 +569,7 @@ func (i2c *I2C) Tx(addr uint16, w, r []byte) error
 Tx does a single I2C transaction at the specified address.
 It clocks out the given address, writes the bytes in w, reads back len(r)
 bytes and stores them in r, and generates a stop condition on the bus.
+If w and r are both empty, it only sends the address to probe for an ACK.
 
 
 ### func (*I2C) WriteRegister
@@ -926,6 +990,30 @@ PinMode sets the direction and pull mode of the pin. For example, PinOutput
 sets the pin as an output and PinInputPullup sets the pin as an input with a
 pull-up.
 
+
+
+
+
+## type ResetCause
+
+```go
+type ResetCause uint8
+```
+
+ResetCause is why the chip last reset.
+
+Ports that support it provide ResetReason, which returns the cause, and
+ResetReasonRaw, which returns the chip specific reset code.
+
+
+
+### func (ResetCause) String
+
+```go
+func (c ResetCause) String() string
+```
+
+String returns a short name for the reset cause.
 
 
 

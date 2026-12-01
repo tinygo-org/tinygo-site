@@ -358,15 +358,6 @@ Pin change interrupt constants for SetInterrupt.
 
 ```go
 const (
-	// WatchdogMaxTimeout in milliseconds (16s)
-	WatchdogMaxTimeout = (16384 * 1000) / 1024
-)
-```
-
-
-
-```go
-const (
 	// these are SAMD21 specific.
 	usb_DEVICE_PCKSIZE_BYTE_COUNT_Pos	= 0
 	usb_DEVICE_PCKSIZE_BYTE_COUNT_Mask	= 0x3FFF
@@ -378,6 +369,22 @@ const (
 	usb_DEVICE_PCKSIZE_MULTI_PACKET_SIZE_Mask	= 0x3FFF
 
 	NumberOfUSBEndpoints	= 8
+)
+```
+
+
+
+```go
+const (
+	ResetUnknown	ResetCause	= iota
+	ResetPowerOn
+	ResetSoftware
+	ResetWatchdog
+	ResetBrownout
+	ResetDeepSleep
+	ResetDebug
+	ResetExternal
+	ResetOther
 )
 ```
 
@@ -411,6 +418,15 @@ const (
 )
 ```
 
+
+
+```go
+const WatchdogMaxTimeout = watchdog.MaxTimeout
+```
+
+WatchdogMaxTimeout is the maximum watchdog timeout in milliseconds.
+
+Deprecated: use watchdog.MaxTimeout from the machine/watchdog package.
 
 
 
@@ -473,14 +489,6 @@ var Flash flashBlockDevice
 
 
 ```go
-var Watchdog = &watchdogImpl{}
-```
-
-Watchdog provides access to the hardware watchdog available
-in the SAMD21.
-
-
-```go
 var (
 	ErrPWMPeriodTooLong = errors.New("pwm: period too long")
 )
@@ -528,6 +536,15 @@ var (
 )
 ```
 
+
+
+```go
+var Watchdog = &watchdogImpl{}
+```
+
+Watchdog provides access to the hardware watchdog.
+
+Deprecated: use the machine/watchdog package.
 
 
 
@@ -682,6 +699,24 @@ func ReceiveUSBControlPacket() ([cdcLineInfoSize]byte, error)
 
 
 
+### func ResetReason
+
+```go
+func ResetReason() ResetCause
+```
+
+ResetReason returns why the chip last reset.
+
+
+### func ResetReasonRaw
+
+```go
+func ResetReasonRaw() uint32
+```
+
+ResetReasonRaw returns the PM.RCAUSE register.
+
+
 ### func SendUSBInPacket
 
 ```go
@@ -786,7 +821,7 @@ type BlockDevice interface {
 }
 ```
 
-BlockDevice is the raw device that is meant to store flash data.
+BlockDevice is a raw storage device, such as on-chip flash or a RAM disk.
 
 
 
@@ -1352,6 +1387,30 @@ pull-up.
 
 
 
+## type ResetCause
+
+```go
+type ResetCause uint8
+```
+
+ResetCause is why the chip last reset.
+
+Ports that support it provide ResetReason, which returns the cause, and
+ResetReasonRaw, which returns the chip specific reset code.
+
+
+
+### func (ResetCause) String
+
+```go
+func (c ResetCause) String() string
+```
+
+String returns a short name for the reset cause.
+
+
+
+
 ## type RingBuffer
 
 ```go
@@ -1823,16 +1882,12 @@ func (dev *USBDevice) SetStallEPOut(ep uint32)
 ## type WatchdogConfig
 
 ```go
-type WatchdogConfig struct {
-	// The timeout (in milliseconds) before the watchdog fires.
-	//
-	// If the requested timeout exceeds `MaxTimeout` it will be rounded
-	// down.
-	TimeoutMillis uint32
-}
+type WatchdogConfig = watchdog.Config
 ```
 
 WatchdogConfig holds configuration for the watchdog timer.
+
+Deprecated: use watchdog.Config from the machine/watchdog package.
 
 
 

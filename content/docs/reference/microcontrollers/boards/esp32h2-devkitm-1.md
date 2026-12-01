@@ -23,8 +23,8 @@ The [ESP32-H2-DevKitM-1](https://docs.espressif.com/projects/esp-dev-kits/en/lat
 | ----------------- | ------------ | ----------------- |
 | `WS2812`          | `GPIO8`      |                   |
 | `BUTTON`          | `GPIO9`      |                   |
-| `UART_TX_PIN`     | `GPIO24`     |                   |
-| `UART_RX_PIN`     | `GPIO23`     |                   |
+| `UART0_TX_PIN`    | `GPIO24`     | `UART_TX_PIN`     |
+| `UART0_RX_PIN`    | `GPIO23`     | `UART_RX_PIN`     |
 
 ## Machine Package Docs
 

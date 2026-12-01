@@ -145,6 +145,16 @@ Onboard LEDs
 
 ```go
 const (
+	UART0_TX_PIN	= GPIO43
+	UART0_RX_PIN	= GPIO44
+)
+```
+
+UART0 pins, U0TXD and U0RXD.
+
+
+```go
+const (
 	TWI_FREQ_100KHZ	= 100000
 	TWI_FREQ_400KHZ	= 400000
 )
@@ -383,11 +393,11 @@ GPIO matrix output signal indices for LEDC (soc/gpio_sig_map.h)
 
 ```go
 const (
-	// ESP32-S3 PLL clock frequency (same as ESP32-C3)
-	pplClockFreq	= 80e6
+	// APB_CLK, MST_CLK_SEL 1. See ESP-IDF hal/esp32s3/include/hal/spi_ll.h spi_ll_master_cal_clock.
+	spiClockFreq	= 80_000_000
 
 	// Default SPI frequency - maximum safe speed
-	SPI_DEFAULT_FREQUENCY	= 80e6	// 80MHz
+	SPI_DEFAULT_FREQUENCY	= 80_000_000	// 80MHz
 )
 ```
 
@@ -421,6 +431,22 @@ ESP32-S3 GPIO Matrix signal indices for SPI - CORRECTED from ESP-IDF gpio_sig_ma
 
 ```go
 const (
+	ResetUnknown	ResetCause	= iota
+	ResetPowerOn
+	ResetSoftware
+	ResetWatchdog
+	ResetBrownout
+	ResetDeepSleep
+	ResetDebug
+	ResetExternal
+	ResetOther
+)
+```
+
+
+
+```go
+const (
 	Mode0	= 0
 	Mode1	= 1
 	Mode2	= 2
@@ -447,6 +473,15 @@ const (
 )
 ```
 
+
+
+```go
+const WatchdogMaxTimeout = watchdog.MaxTimeout
+```
+
+WatchdogMaxTimeout is the maximum watchdog timeout in milliseconds.
+
+Deprecated: use watchdog.MaxTimeout from the machine/watchdog package.
 
 
 
@@ -479,45 +514,8 @@ var (
 
 ```go
 var (
-	ErrInvalidSPIBus = errors.New("machine: invalid SPI bus")
-)
-```
-
-
-
-```go
-var DefaultUART = UART0
-```
-
-
-
-```go
-var (
-	UART0	= &_UART0
-	_UART0	= UART{Bus: esp.UART0, Buffer: NewRingBuffer()}
-	UART1	= &_UART1
-	_UART1	= UART{Bus: esp.UART1, Buffer: NewRingBuffer()}
-	UART2	= &_UART2
-	_UART2	= UART{Bus: esp.UART2, Buffer: NewRingBuffer()}
-)
-```
-
-
-
-```go
-var (
-	I2C0	= &I2C{
-		Bus:		esp.I2C0,
-		funcSCL:	I2CEXT0_SCL_OUT_IDX,
-		funcSDA:	I2CEXT0_SDA_OUT_IDX,
-		useExt1:	false,
-	}
-	I2C1	= &I2C{
-		Bus:		esp.I2C1,
-		funcSCL:	I2CEXT1_SCL_OUT_IDX,
-		funcSDA:	I2CEXT1_SDA_OUT_IDX,
-		useExt1:	true,
-	}
+	I2C0	= &I2C{Bus: esp.I2C0}
+	I2C1	= &I2C{Bus: esp.I2C1}
 )
 ```
 
@@ -544,7 +542,36 @@ var (
 
 
 ```go
+var (
+	DefaultUART	= UART0
+
+	UART0	= &_UART0
+	_UART0	= UART{Bus: esp.UART0, Buffer: NewRingBuffer()}
+	UART1	= &_UART1
+	_UART1	= UART{Bus: esp.UART1, Buffer: NewRingBuffer()}
+	UART2	= &_UART2
+	_UART2	= UART{Bus: esp.UART2, Buffer: NewRingBuffer()}
+
+	errSamePins		= errors.New("UART: invalid pin combination")
+	errWrongUART		= errors.New("UART: unsupported UARTn")
+	errWrongBitSize		= errors.New("UART: invalid data size")
+	errWrongStopBitSize	= errors.New("UART: invalid bit size")
+)
+```
+
+
+
+```go
 var I2S0 = I2S{Bus: esp.I2S0}
+```
+
+
+
+```go
+var (
+	ErrInvalidSPIBus	= errors.New("machine: SPI bus is invalid")
+	ErrInvalidSPIMode	= errors.New("machine: SPI mode is invalid")
+)
 ```
 
 
@@ -592,6 +619,15 @@ var (
 
 
 
+```go
+var Watchdog = &watchdogImpl{}
+```
+
+Watchdog provides access to the hardware watchdog.
+
+Deprecated: use the machine/watchdog package.
+
+
 
 
 
@@ -607,13 +643,33 @@ cores scheduler only core 0 is valid.
 Experimental: this API may change or be removed in a future release.
 
 
+### func CPUFrequency
+
+```go
+func CPUFrequency() uint32
+```
+
+CPUFrequency returns the CPU frequency set by the runtime at boot.
+
+
+### func CPUReset
+
+```go
+func CPUReset()
+```
+
+CPUReset performs a system reset. It resets the CPU and all digital
+peripherals, and keeps the RTC domain.
+
+
 ### func ConfigureUSBEndpoint
 
 ```go
 func ConfigureUSBEndpoint(desc descriptor.Descriptor, epSettings []usb.EndpointConfig, setup []usb.SetupConfig)
 ```
 
-ConfigureUSBEndpoint is a no-op on ESP32-S3.
+ConfigureUSBEndpoint, SendZlp and SendUSBInPacket are no-ops. The USB
+Serial/JTAG controller does not support programmable USB endpoints.
 
 
 ### func CurrentCore
@@ -727,13 +783,33 @@ The conversion uses the same formula as ESP-IDF with no eFuse calibration:
 	T = (0.4386 × raw − 20.52) °C
 
 
+### func ResetReason
+
+```go
+func ResetReason() ResetCause
+```
+
+ResetReason returns why the chip last reset.
+
+The chip reports power on and chip level brownout with the same code, so
+both return ResetPowerOn.
+
+
+### func ResetReasonRaw
+
+```go
+func ResetReasonRaw() uint32
+```
+
+ResetReasonRaw returns the chip specific reset code.
+
+
 ### func SendUSBInPacket
 
 ```go
 func SendUSBInPacket(ep uint32, data []byte) bool
 ```
 
-SendUSBInPacket is a no-op on ESP32-S3.
 
 
 ### func SendZlp
@@ -742,7 +818,6 @@ SendUSBInPacket is a no-op on ESP32-S3.
 func SendZlp()
 ```
 
-SendZlp is a no-op on ESP32-S3.
 
 
 ### func SetCPUFrequency
@@ -847,7 +922,7 @@ type BlockDevice interface {
 }
 ```
 
-BlockDevice is the raw device that is meant to store flash data.
+BlockDevice is a raw storage device, such as on-chip flash or a RAM disk.
 
 
 
@@ -857,10 +932,8 @@ BlockDevice is the raw device that is meant to store flash data.
 
 ```go
 type I2C struct {
-	Bus			*esp.I2C_Type
-	funcSCL, funcSDA	uint32
-	useExt1			bool
-	txCmdBuf		[8]i2cCommand
+	Bus		*esp.I2C_Type
+	txCmdBuf	[8]i2cCommand
 }
 ```
 
@@ -873,6 +946,7 @@ type I2C struct {
 func (i2c *I2C) Configure(config I2CConfig) error
 ```
 
+Configure configures the I2C bus for use.
 
 
 ### func (*I2C) ReadRegister
@@ -1442,6 +1516,30 @@ pull-up.
 
 
 
+## type ResetCause
+
+```go
+type ResetCause uint8
+```
+
+ResetCause is why the chip last reset.
+
+Ports that support it provide ResetReason, which returns the cause, and
+ResetReasonRaw, which returns the chip specific reset code.
+
+
+
+### func (ResetCause) String
+
+```go
+func (c ResetCause) String() string
+```
+
+String returns a short name for the reset cause.
+
+
+
+
 ## type RingBuffer
 
 ```go
@@ -1587,8 +1685,12 @@ type Serialer interface {
 
 ```go
 type UART struct {
-	Bus	*esp.UART_Type
-	Buffer	*RingBuffer
+	Bus			*esp.UART_Type
+	Buffer			*RingBuffer
+	ParityErrorDetected	bool	// set when parity error detected
+	DataErrorDetected	bool	// set when data corruption detected
+	DataOverflowDetected	bool	// set when data overflow detected in UART FIFO buffer or RingBuffer
+	interrupt		interrupt.Interrupt
 }
 ```
 
@@ -1607,7 +1709,7 @@ Buffered returns the number of bytes currently stored in the RX buffer.
 ### func (*UART) Configure
 
 ```go
-func (uart *UART) Configure(config UARTConfig)
+func (uart *UART) Configure(config UARTConfig) error
 ```
 
 
@@ -1639,6 +1741,22 @@ func (uart *UART) Receive(data byte)
 
 Receive handles adding data to the UART's data buffer.
 Usually called by the IRQ handler for a machine.
+
+
+### func (*UART) SetBaudRate
+
+```go
+func (uart *UART) SetBaudRate(baudRate uint32)
+```
+
+
+
+### func (*UART) SetFormat
+
+```go
+func (uart *UART) SetFormat(dataBits, stopBits int, parity UARTParity) error
+```
+
 
 
 ### func (*UART) Write
@@ -1706,9 +1824,8 @@ type USBDevice struct {
 }
 ```
 
-USBDevice provides a stub USB device for the ESP32-S3. The hardware
-only supports a fixed-function CDC-ACM serial port, so the programmable
-USB device features are no-ops.
+USBDevice is a stub USB device. The USB Serial/JTAG controller only has a
+fixed-function CDC-ACM serial port, so the programmable USB device features are no-ops.
 
 
 
@@ -1796,7 +1913,8 @@ level-triggered interrupt storm).
 func (usbdev *USB_DEVICE) Configure(config UARTConfig) error
 ```
 
-Configure initialises the USB Serial/JTAG controller.
+Configure configures the USB Serial/JTAG controller. Only the first call
+has an effect.
 
 
 ### func (*USB_DEVICE) DTR
@@ -1821,7 +1939,8 @@ func (usbdev *USB_DEVICE) RTS() bool
 func (usbdev *USB_DEVICE) ReadByte() (byte, error)
 ```
 
-ReadByte returns a byte from the receive ring buffer.
+ReadByte returns a byte from the receive ring buffer, or errNoByte when it
+is empty.
 
 
 ### func (*USB_DEVICE) Write
@@ -1837,6 +1956,20 @@ func (usbdev *USB_DEVICE) Write(data []byte) (n int, err error)
 ```go
 func (usbdev *USB_DEVICE) WriteByte(c byte) error
 ```
+
+
+
+
+
+## type WatchdogConfig
+
+```go
+type WatchdogConfig = watchdog.Config
+```
+
+WatchdogConfig holds configuration for the watchdog timer.
+
+Deprecated: use watchdog.Config from the machine/watchdog package.
 
 
 

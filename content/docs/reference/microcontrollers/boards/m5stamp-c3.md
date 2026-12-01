@@ -12,7 +12,7 @@ The [M5Stamp-C3](https://docs.m5stack.com/en/core/stamp_c3) is a development boa
 | GPIO      | YES | YES |
 | UART      | YES | YES |
 | SPI       | YES | YES |
-| I2C       | YES | Not yet |
+| I2C       | YES | YES |
 | ADC       | YES | YES |
 | PWM       | YES | YES |
 | USBDevice | YES | YES |
@@ -23,16 +23,16 @@ The [M5Stamp-C3](https://docs.m5stack.com/en/core/stamp_c3) is a development boa
 
 | Pin               | Hardware pin | Alternative names |
 | ----------------- | ------------ | ----------------- |
-| `IO0`             | `GPIO0`      | `XTAL_32K_P`, `ADC0` |
-| `IO1`             | `GPIO1`      | `XTAL_32K_N`, `ADC1` |
-| `IO2`             | `GPIO2`      | `WS2812`, `ADC2`  |
-| `IO3`             | `GPIO3`      | `ADC3`            |
-| `IO4`             | `GPIO4`      | `MTMS`, `ADC4`    |
-| `IO5`             | `GPIO5`      | `MTDI`, `ADC5`    |
-| `IO6`             | `GPIO6`      | `MTCK`            |
+| `IO0`             | `GPIO0`      | `XTAL_32K_P`, `A0`, `ADC0` |
+| `IO1`             | `GPIO1`      | `XTAL_32K_N`, `A1`, `ADC1` |
+| `IO2`             | `GPIO2`      | `A2`, `WS2812`, `ADC2` |
+| `IO3`             | `GPIO3`      | `A3`, `ADC3`      |
+| `IO4`             | `GPIO4`      | `MTMS`, `A4`, `SPI_SCK_PIN`, `ADC4` |
+| `IO5`             | `GPIO5`      | `MTDI`, `A5`, `SPI_SDI_PIN`, `ADC5` |
+| `IO6`             | `GPIO6`      | `MTCK`, `SPI_SDO_PIN` |
 | `IO7`             | `GPIO7`      | `MTDO`            |
-| `IO8`             | `GPIO8`      |                   |
-| `IO9`             | `GPIO9`      |                   |
+| `IO8`             | `GPIO8`      | `SDA_PIN`         |
+| `IO9`             | `GPIO9`      | `SCL_PIN`         |
 | `IO10`            | `GPIO10`     |                   |
 | `IO11`            | `GPIO11`     | `VDD_SPI`         |
 | `IO12`            | `GPIO12`     | `SPIHD`           |
@@ -43,8 +43,8 @@ The [M5Stamp-C3](https://docs.m5stack.com/en/core/stamp_c3) is a development boa
 | `IO17`            | `GPIO17`     | `SPIQ`            |
 | `IO18`            | `GPIO18`     |                   |
 | `IO19`            | `GPIO19`     |                   |
-| `IO20`            | `GPIO20`     | `U0RXD`, `UART_RX_PIN` |
-| `IO21`            | `GPIO21`     | `U0TXD`, `UART_TX_PIN` |
+| `IO20`            | `GPIO20`     | `U0RXD`, `UART0_RX_PIN`, `UART_RX_PIN` |
+| `IO21`            | `GPIO21`     | `U0TXD`, `UART0_TX_PIN`, `UART_TX_PIN` |
 
 ## Machine Package Docs
 

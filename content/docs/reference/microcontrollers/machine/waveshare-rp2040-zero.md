@@ -349,25 +349,28 @@ const NumberOfUSBEndpoints = 8
 
 
 ```go
-const (
-	// WatchdogMaxTimeout in milliseconds (approx 8.3s).
-	//
-	// Nominal 1us per watchdog tick, 24-bit counter,
-	// but due to errata two ticks consumed per 1us.
-	// See: Errata RP2040-E1
-	WatchdogMaxTimeout = (rp.WATCHDOG_LOAD_LOAD_Msk / 1000) / 2
-)
-```
-
-
-
-```go
 const XOSC_STARTUP_DELAY_MULTIPLIER = 64
 ```
 
 On some boards, the XOSC can take longer than usual to stabilize. On such
 boards, this is needed to avoid a hard fault on boot/reset. Refer to
 PICO_XOSC_STARTUP_DELAY_MULTIPLIER in the Pico SDK for additional details.
+
+
+```go
+const (
+	ResetUnknown	ResetCause	= iota
+	ResetPowerOn
+	ResetSoftware
+	ResetWatchdog
+	ResetBrownout
+	ResetDeepSleep
+	ResetDebug
+	ResetExternal
+	ResetOther
+)
+```
+
 
 
 ```go
@@ -400,6 +403,15 @@ const (
 
 
 
+```go
+const WatchdogMaxTimeout = watchdog.MaxTimeout
+```
+
+WatchdogMaxTimeout is the maximum watchdog timeout in milliseconds.
+
+Deprecated: use watchdog.MaxTimeout from the machine/watchdog package.
+
+
 
 
 
@@ -424,25 +436,6 @@ var (
 )
 ```
 
-
-
-```go
-var (
-	UART0	= &_UART0
-	_UART0	= UART{
-		Buffer:	NewRingBuffer(),
-		Bus:	rp.UART0,
-	}
-
-	UART1	= &_UART1
-	_UART1	= UART{
-		Buffer:	NewRingBuffer(),
-		Bus:	rp.UART1,
-	}
-)
-```
-
-UART on the RP2040
 
 
 ```go
@@ -549,11 +542,25 @@ var (
 
 
 ```go
-var Watchdog = &watchdogImpl{}
+var (
+	UART0	= &_UART0
+	_UART0	= UART{
+		Buffer:	NewRingBuffer(),
+		Bus:	rp.UART0,
+	}
+
+	UART1	= &_UART1
+	_UART1	= UART{
+		Buffer:	NewRingBuffer(),
+		Bus:	rp.UART1,
+	}
+
+	errSamePins		= errors.New("UART: invalid pin combination")
+	errWrongBitSize		= errors.New("UART: invalid data size")
+	errWrongStopBitSize	= errors.New("UART: invalid bit size")
+)
 ```
 
-Watchdog provides access to the hardware watchdog available
-in the RP2040.
 
 
 ```go
@@ -606,6 +613,15 @@ var (
 
 
 
+```go
+var Watchdog = &watchdogImpl{}
+```
+
+Watchdog provides access to the hardware watchdog.
+
+Deprecated: use the machine/watchdog package.
+
+
 
 
 
@@ -644,7 +660,10 @@ func CPUFrequency() uint32
 func CPUReset()
 ```
 
-CPUReset performs a hard system reset.
+CPUReset performs a hard system reset using the watchdog.
+
+SYSRESETREQ resets only the processors and leaves USB in a bad state.
+This follows watchdog_reboot in pico-sdk hardware_watchdog/watchdog.c.
 
 
 ### func ChipVersion
@@ -820,6 +839,27 @@ func ReceiveUSBControlPacket() ([cdcLineInfoSize]byte, error)
 
 
 
+### func ResetReason
+
+```go
+func ResetReason() ResetCause
+```
+
+ResetReason returns why the chip last reset.
+
+CPUReset uses SYSRESETREQ, which the chip does not record. After CPUReset
+this returns the cause of the reset before it.
+
+
+### func ResetReasonRaw
+
+```go
+func ResetReasonRaw() uint32
+```
+
+ResetReasonRaw returns CHIP_RESET with WATCHDOG.REASON in the low bits.
+
+
 ### func SendUSBInPacket
 
 ```go
@@ -964,7 +1004,7 @@ type BlockDevice interface {
 }
 ```
 
-BlockDevice is the raw device that is meant to store flash data.
+BlockDevice is a raw storage device, such as on-chip flash or a RAM disk.
 
 
 
@@ -1360,6 +1400,30 @@ PinMode sets the direction and pull mode of the pin. For example, PinOutput
 sets the pin as an output and PinInputPullup sets the pin as an input with a
 pull-up.
 
+
+
+
+
+## type ResetCause
+
+```go
+type ResetCause uint8
+```
+
+ResetCause is why the chip last reset.
+
+Ports that support it provide ResetReason, which returns the cause, and
+ResetReasonRaw, which returns the chip specific reset code.
+
+
+
+### func (ResetCause) String
+
+```go
+func (c ResetCause) String() string
+```
+
+String returns a short name for the reset cause.
 
 
 
@@ -1795,16 +1859,12 @@ Set ENDPOINT_HALT/stall status on a USB OUT endpoint.
 ## type WatchdogConfig
 
 ```go
-type WatchdogConfig struct {
-	// The timeout (in milliseconds) before the watchdog fires.
-	//
-	// If the requested timeout exceeds `MaxTimeout` it will be rounded
-	// down.
-	TimeoutMillis uint32
-}
+type WatchdogConfig = watchdog.Config
 ```
 
 WatchdogConfig holds configuration for the watchdog timer.
+
+Deprecated: use watchdog.Config from the machine/watchdog package.
 
 
 

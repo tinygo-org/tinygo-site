@@ -150,18 +150,6 @@ const (
 
 ```go
 const (
-	// WatchdogMaxTimeout in milliseconds (32.768s)
-	//
-	// Timeout is based on 12-bit counter with /256 divider on
-	// 32.768kHz clock.  See 21.3.3 of RM0090 for table.
-	WatchdogMaxTimeout = ((0xfff + 1) * 256 * 1024) / 32768
-)
-```
-
-
-
-```go
-const (
 	// Mode Flag
 	PinOutput		PinMode	= 0
 	PinInput		PinMode	= PinInputFloating
@@ -386,6 +374,22 @@ const APB2_TIM_FREQ = 110e6	// 110MHz
 
 ```go
 const (
+	ResetUnknown	ResetCause	= iota
+	ResetPowerOn
+	ResetSoftware
+	ResetWatchdog
+	ResetBrownout
+	ResetDeepSleep
+	ResetDebug
+	ResetExternal
+	ResetOther
+)
+```
+
+
+
+```go
+const (
 	// ParityNone means to not use any parity checking. This is
 	// the most common setting.
 	ParityNone	UARTParity	= iota
@@ -400,6 +404,15 @@ const (
 )
 ```
 
+
+
+```go
+const WatchdogMaxTimeout = watchdog.MaxTimeout
+```
+
+WatchdogMaxTimeout is the maximum watchdog timeout in milliseconds.
+
+Deprecated: use watchdog.MaxTimeout from the machine/watchdog package.
 
 
 
@@ -447,14 +460,6 @@ var (
 	ErrInvalidClockPin	= errors.New("machine: invalid clock pin")
 	ErrInvalidDataPin	= errors.New("machine: invalid data pin")
 	ErrNoPinChangeChannel	= errors.New("machine: no channel available for pin interrupt")
-)
-```
-
-
-
-```go
-var (
-	Watchdog = &watchdogImpl{}
 )
 ```
 
@@ -624,6 +629,15 @@ var Serial = DefaultUART
 Serial is implemented via the default (usually the first) UART on the chip.
 
 
+```go
+var Watchdog = &watchdogImpl{}
+```
+
+Watchdog provides access to the hardware watchdog.
+
+Deprecated: use the machine/watchdog package.
+
+
 
 
 
@@ -707,6 +721,31 @@ func NewRingBuffer() *RingBuffer
 NewRingBuffer returns a new ring buffer.
 
 
+### func ResetReason
+
+```go
+func ResetReason() ResetCause
+```
+
+ResetReason returns why the chip last reset.
+
+Except on F4 and F7, the chip reports power on and brownout with the same
+flag, so both return ResetPowerOn.
+
+
+### func ResetReasonRaw
+
+```go
+func ResetReasonRaw() uint32
+```
+
+ResetReasonRaw returns the chip specific reset flags.
+
+The flags add up over resets until cleared. The first call reads and clears
+them, and later calls return the same value. Call it early in main so that
+the next reset starts from a clean state.
+
+
 
 
 ## type ADC
@@ -735,6 +774,48 @@ type ADCConfig struct {
 
 ADCConfig holds ADC configuration parameters. If left unspecified, the zero
 value of each parameter will use the peripheral's default settings.
+
+
+
+
+
+## type BlockDevice
+
+```go
+type BlockDevice interface {
+	// ReadAt reads the given number of bytes from the block device.
+	io.ReaderAt
+
+	// WriteAt writes the given number of bytes to the block device.
+	//
+	// This interface directly writes data to the underlying block device.
+	// Different kinds of devices have different requirements: most can only
+	// write data after the page has been erased, and many can only write data
+	// with specific alignment (such as 4-byte alignment).
+	io.WriterAt
+
+	// Size returns the number of bytes in this block device.
+	Size() int64
+
+	// WriteBlockSize returns the block size in which data can be written to
+	// memory. It can be used by a client to optimize writes, non-aligned writes
+	// should always work correctly.
+	WriteBlockSize() int64
+
+	// EraseBlockSize returns the smallest erasable area on this particular chip
+	// in bytes. This is used for the block size in EraseBlocks.
+	// It must be a power of two, and may be as small as 1. A typical size is 4096.
+	EraseBlockSize() int64
+
+	// EraseBlocks erases the given number of blocks. An implementation may
+	// transparently coalesce ranges of blocks into larger bundles if the chip
+	// supports this. The start and len parameters are in block numbers, use
+	// EraseBlockSize to map addresses to blocks.
+	EraseBlocks(start, len int64) error
+}
+```
+
+BlockDevice is a raw storage device, such as on-chip flash or a RAM disk.
 
 
 
@@ -1146,6 +1227,30 @@ pull-up.
 
 
 
+## type ResetCause
+
+```go
+type ResetCause uint8
+```
+
+ResetCause is why the chip last reset.
+
+Ports that support it provide ResetReason, which returns the cause, and
+ResetReasonRaw, which returns the chip specific reset code.
+
+
+
+### func (ResetCause) String
+
+```go
+func (c ResetCause) String() string
+```
+
+String returns a short name for the reset cause.
+
+
+
+
 ## type RingBuffer
 
 ```go
@@ -1539,16 +1644,12 @@ UARTParity is the parity setting to be used for UART communication.
 ## type WatchdogConfig
 
 ```go
-type WatchdogConfig struct {
-	// The timeout (in milliseconds) before the watchdog fires.
-	//
-	// If the requested timeout exceeds `MaxTimeout` it will be rounded
-	// down.
-	TimeoutMillis uint32
-}
+type WatchdogConfig = watchdog.Config
 ```
 
 WatchdogConfig holds configuration for the watchdog timer.
+
+Deprecated: use watchdog.Config from the machine/watchdog package.
 
 
 

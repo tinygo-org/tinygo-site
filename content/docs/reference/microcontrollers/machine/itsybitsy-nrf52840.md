@@ -316,8 +316,15 @@ const NumberOfUSBEndpoints = 8
 
 ```go
 const (
-	// WatchdogMaxTimeout in milliseconds (approx 36h)
-	WatchdogMaxTimeout = (0xffffffff * 1000) / 32768
+	ResetUnknown	ResetCause	= iota
+	ResetPowerOn
+	ResetSoftware
+	ResetWatchdog
+	ResetBrownout
+	ResetDeepSleep
+	ResetDebug
+	ResetExternal
+	ResetOther
 )
 ```
 
@@ -351,6 +358,15 @@ const (
 )
 ```
 
+
+
+```go
+const WatchdogMaxTimeout = watchdog.MaxTimeout
+```
+
+WatchdogMaxTimeout is the maximum watchdog timeout in milliseconds.
+
+Deprecated: use watchdog.MaxTimeout from the machine/watchdog package.
 
 
 
@@ -438,14 +454,6 @@ There are 2 I2C interfaces on the NRF.
 
 ```go
 var (
-	Watchdog = &watchdogImpl{}
-)
-```
-
-
-
-```go
-var (
 	SPI0	= &SPI{Bus: nrf.SPIM0, buf: new([1]byte)}
 	SPI1	= &SPI{Bus: nrf.SPIM1, buf: new([1]byte)}
 	SPI2	= &SPI{Bus: nrf.SPIM2, buf: new([1]byte)}
@@ -509,6 +517,15 @@ var (
 )
 ```
 
+
+
+```go
+var Watchdog = &watchdogImpl{}
+```
+
+Watchdog provides access to the hardware watchdog.
+
+Deprecated: use the machine/watchdog package.
 
 
 
@@ -713,6 +730,31 @@ func ReceiveUSBControlPacket() ([cdcLineInfoSize]byte, error)
 
 
 
+### func ResetReason
+
+```go
+func ResetReason() ResetCause
+```
+
+ResetReason returns why the chip last reset.
+
+The chip reports power on and brownout the same way, so both return
+ResetPowerOn.
+
+
+### func ResetReasonRaw
+
+```go
+func ResetReasonRaw() uint32
+```
+
+ResetReasonRaw returns the chip specific reset flags.
+
+The flags add up over resets until cleared. The first call reads and clears
+them, and later calls return the same value. Call it early in main so that
+the next reset starts from a clean state.
+
+
 ### func SendUSBInPacket
 
 ```go
@@ -821,7 +863,7 @@ type BlockDevice interface {
 }
 ```
 
-BlockDevice is the raw device that is meant to store flash data.
+BlockDevice is a raw storage device, such as on-chip flash or a RAM disk.
 
 
 
@@ -1519,6 +1561,30 @@ pull-up.
 
 
 
+## type ResetCause
+
+```go
+type ResetCause uint8
+```
+
+ResetCause is why the chip last reset.
+
+Ports that support it provide ResetReason, which returns the cause, and
+ResetReasonRaw, which returns the chip specific reset code.
+
+
+
+### func (ResetCause) String
+
+```go
+func (c ResetCause) String() string
+```
+
+String returns a short name for the reset cause.
+
+
+
+
 ## type RingBuffer
 
 ```go
@@ -1682,10 +1748,28 @@ Buffered returns the number of bytes currently stored in the RX buffer.
 ### func (*UART) Configure
 
 ```go
-func (uart *UART) Configure(config UARTConfig)
+func (uart *UART) Configure(config UARTConfig) error
 ```
 
 Configure the UART.
+
+
+### func (*UART) DTR
+
+```go
+func (uart *UART) DTR() bool
+```
+
+DTR is not available on the UART.
+
+
+### func (*UART) RTS
+
+```go
+func (uart *UART) RTS() bool
+```
+
+RTS is not configured on the UART.
 
 
 ### func (*UART) Read
@@ -1867,16 +1951,12 @@ Set ENDPOINT_HALT/stall status on a USB OUT endpoint.
 ## type WatchdogConfig
 
 ```go
-type WatchdogConfig struct {
-	// The timeout (in milliseconds) before the watchdog fires.
-	//
-	// If the requested timeout exceeds `MaxTimeout` it will be rounded
-	// down.
-	TimeoutMillis uint32
-}
+type WatchdogConfig = watchdog.Config
 ```
 
 WatchdogConfig holds configuration for the watchdog timer.
+
+Deprecated: use watchdog.Config from the machine/watchdog package.
 
 
 

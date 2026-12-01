@@ -32,8 +32,8 @@ The [Seeed Studio XIAO ESP32S3](https://wiki.seeedstudio.com/xiao_esp32s3_gettin
 | `D3`              | `GPIO4`      | `A3`, `ADC4`      |
 | `D4`              | `GPIO5`      | `SDA_PIN`, `ADC5` |
 | `D5`              | `GPIO6`      | `SCL_PIN`, `ADC6` |
-| `D6`              | `GPIO43`     | `UART_TX_PIN`     |
-| `D7`              | `GPIO44`     | `UART_RX_PIN`     |
+| `D6`              | `GPIO43`     | `UART_TX_PIN`, `UART0_TX_PIN` |
+| `D7`              | `GPIO44`     | `UART_RX_PIN`, `UART0_RX_PIN` |
 | `D8`              | `GPIO7`      | `SPI1_SCK_PIN`, `ADC7` |
 | `D9`              | `GPIO8`      | `SPI1_MISO_PIN`, `ADC8` |
 | `D10`             | `GPIO9`      | `SPI1_MOSI_PIN`, `ADC9` |
