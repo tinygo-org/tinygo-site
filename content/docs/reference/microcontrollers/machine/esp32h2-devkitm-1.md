@@ -26,8 +26,10 @@ BOOT button
 
 ```go
 const (
-	UART_TX_PIN	= GPIO24
-	UART_RX_PIN	= GPIO23
+	UART0_TX_PIN	= GPIO24
+	UART0_RX_PIN	= GPIO23
+	UART_TX_PIN	= UART0_TX_PIN
+	UART_RX_PIN	= UART0_RX_PIN
 )
 ```
 
@@ -124,6 +126,22 @@ Pin change interrupt constants for SetInterrupt.
 
 ```go
 const (
+	ResetUnknown	ResetCause	= iota
+	ResetPowerOn
+	ResetSoftware
+	ResetWatchdog
+	ResetBrownout
+	ResetDeepSleep
+	ResetDebug
+	ResetExternal
+	ResetOther
+)
+```
+
+
+
+```go
+const (
 	// ParityNone means to not use any parity checking. This is
 	// the most common setting.
 	ParityNone	UARTParity	= iota
@@ -162,6 +180,24 @@ var (
 
 ```go
 var (
+	DefaultUART	= UART0
+
+	UART0	= &_UART0
+	_UART0	= UART{Bus: esp.UART0, Buffer: NewRingBuffer()}
+	UART1	= &_UART1
+	_UART1	= UART{Bus: esp.UART1, Buffer: NewRingBuffer()}
+
+	errSamePins		= errors.New("UART: invalid pin combination")
+	errWrongUART		= errors.New("UART: unsupported UARTn")
+	errWrongBitSize		= errors.New("UART: invalid data size")
+	errWrongStopBitSize	= errors.New("UART: invalid bit size")
+)
+```
+
+
+
+```go
+var (
 	_USBCDC	= &USB_DEVICE{
 		Bus:	esp.USB_DEVICE,
 		Buffer:	NewRingBuffer(),
@@ -175,25 +211,6 @@ var (
 
 ```go
 var USBDev = &USBDevice{}
-```
-
-
-
-```go
-var (
-	DefaultUART	= UART0
-
-	UART0	= &_UART0
-	_UART0	= UART{Bus: esp.UART0, Buffer: NewRingBuffer()}
-	UART1	= &_UART1
-	_UART1	= UART{Bus: esp.UART1, Buffer: NewRingBuffer()}
-
-	onceUart		= sync.Once{}
-	errSamePins		= errors.New("UART: invalid pin combination")
-	errWrongUART		= errors.New("UART: unsupported UARTn")
-	errWrongBitSize		= errors.New("UART: invalid data size")
-	errWrongStopBitSize	= errors.New("UART: invalid bit size")
-)
 ```
 
 
@@ -244,8 +261,8 @@ Currently it is a fixed frequency but it may allow changing in the future.
 func ConfigureUSBEndpoint(desc descriptor.Descriptor, epSettings []usb.EndpointConfig, setup []usb.SetupConfig)
 ```
 
-ConfigureUSBEndpoint is a no-op on ESP32-C6 and ESP32-H2. The hardware does
-not support programmable USB endpoints.
+ConfigureUSBEndpoint, SendZlp and SendUSBInPacket are no-ops. The USB
+Serial/JTAG controller does not support programmable USB endpoints.
 
 
 ### func FlushSerial
@@ -280,7 +297,6 @@ NewRingBuffer returns a new ring buffer.
 func SendUSBInPacket(ep uint32, data []byte) bool
 ```
 
-SendUSBInPacket is a no-op on ESP32-C6 and ESP32-H2.
 
 
 ### func SendZlp
@@ -289,7 +305,6 @@ SendUSBInPacket is a no-op on ESP32-C6 and ESP32-H2.
 func SendZlp()
 ```
 
-SendZlp is a no-op on ESP32-C6 and ESP32-H2.
 
 
 
@@ -320,6 +335,48 @@ type ADCConfig struct {
 
 ADCConfig holds ADC configuration parameters. If left unspecified, the zero
 value of each parameter will use the peripheral's default settings.
+
+
+
+
+
+## type BlockDevice
+
+```go
+type BlockDevice interface {
+	// ReadAt reads the given number of bytes from the block device.
+	io.ReaderAt
+
+	// WriteAt writes the given number of bytes to the block device.
+	//
+	// This interface directly writes data to the underlying block device.
+	// Different kinds of devices have different requirements: most can only
+	// write data after the page has been erased, and many can only write data
+	// with specific alignment (such as 4-byte alignment).
+	io.WriterAt
+
+	// Size returns the number of bytes in this block device.
+	Size() int64
+
+	// WriteBlockSize returns the block size in which data can be written to
+	// memory. It can be used by a client to optimize writes, non-aligned writes
+	// should always work correctly.
+	WriteBlockSize() int64
+
+	// EraseBlockSize returns the smallest erasable area on this particular chip
+	// in bytes. This is used for the block size in EraseBlocks.
+	// It must be a power of two, and may be as small as 1. A typical size is 4096.
+	EraseBlockSize() int64
+
+	// EraseBlocks erases the given number of blocks. An implementation may
+	// transparently coalesce ranges of blocks into larger bundles if the chip
+	// supports this. The start and len parameters are in block numbers, use
+	// EraseBlockSize to map addresses to blocks.
+	EraseBlocks(start, len int64) error
+}
+```
+
+BlockDevice is a raw storage device, such as on-chip flash or a RAM disk.
 
 
 
@@ -567,6 +624,30 @@ pull-up.
 
 
 
+## type ResetCause
+
+```go
+type ResetCause uint8
+```
+
+ResetCause is why the chip last reset.
+
+Ports that support it provide ResetReason, which returns the cause, and
+ResetReasonRaw, which returns the chip specific reset code.
+
+
+
+### func (ResetCause) String
+
+```go
+func (c ResetCause) String() string
+```
+
+String returns a short name for the reset cause.
+
+
+
+
 ## type RingBuffer
 
 ```go
@@ -650,6 +731,7 @@ type UART struct {
 	ParityErrorDetected	bool	// set when parity error detected
 	DataErrorDetected	bool	// set when data corruption detected
 	DataOverflowDetected	bool	// set when data overflow detected in UART FIFO buffer or RingBuffer
+	interrupt		interrupt.Interrupt
 }
 ```
 
@@ -783,9 +865,8 @@ type USBDevice struct {
 }
 ```
 
-USBDevice provides a stub USB device for the ESP32-C6 and ESP32-H2. The
-hardware only supports a fixed-function CDC-ACM serial port, so the
-programmable USB device features are no-ops.
+USBDevice is a stub USB device. The USB Serial/JTAG controller only has a
+fixed-function CDC-ACM serial port, so the programmable USB device features are no-ops.
 
 
 
@@ -870,8 +951,8 @@ Buffered returns the number of bytes waiting in the receive ring buffer.
 func (usbdev *USB_DEVICE) Configure(config UARTConfig) error
 ```
 
-Configure initialises the USB Serial/JTAG controller clock, pads, and
-interrupt so that received data is buffered automatically.
+Configure configures the USB Serial/JTAG controller. Only the first call
+has an effect.
 
 
 ### func (*USB_DEVICE) DTR
@@ -896,7 +977,8 @@ func (usbdev *USB_DEVICE) RTS() bool
 func (usbdev *USB_DEVICE) ReadByte() (byte, error)
 ```
 
-ReadByte returns a byte from the receive ring buffer.
+ReadByte returns a byte from the receive ring buffer, or errNoByte when it
+is empty.
 
 
 ### func (*USB_DEVICE) Write

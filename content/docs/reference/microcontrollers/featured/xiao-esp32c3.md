@@ -32,8 +32,8 @@ The [Seeed Studio XIAO ESP32C3](https://wiki.seeedstudio.com/XIAO_ESP32C3_Gettin
 | `D3`              | `GPIO5`      | `A3`, `ADC5`      |
 | `D4`              | `GPIO6`      | `SDA_PIN`         |
 | `D5`              | `GPIO7`      | `SCL_PIN`         |
-| `D6`              | `GPIO21`     | `UART_TX_PIN`     |
-| `D7`              | `GPIO20`     | `UART_RX_PIN`     |
+| `D6`              | `GPIO21`     | `UART0_TX_PIN`, `UART_TX_PIN` |
+| `D7`              | `GPIO20`     | `UART0_RX_PIN`, `UART_RX_PIN` |
 | `D8`              | `GPIO8`      | `SPI_SCK_PIN`     |
 | `D9`              | `GPIO9`      | `SPI_SDI_PIN`     |
 | `D10`             | `GPIO10`     | `SPI_SDO_PIN`     |

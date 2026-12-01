@@ -43,8 +43,8 @@ The [M5Stack StampFly](https://docs.m5stack.com/en/app/StampFly_v1.1) is a small
 | `G40`             | `GPIO40`     | `BUZZER`          |
 | `G41`             | `GPIO41`     | `MOTOR_REAR_RIGHT` |
 | `G42`             | `GPIO42`     | `MOTOR_FRONT_RIGHT` |
-| `G43`             | `GPIO43`     | `UART_TX_PIN`, `SPI1_MISO_PIN` |
-| `G44`             | `GPIO44`     | `UART_RX_PIN`, `SPI1_SCK_PIN` |
+| `G43`             | `GPIO43`     | `UART_TX_PIN`, `SPI1_MISO_PIN`, `UART0_TX_PIN` |
+| `G44`             | `GPIO44`     | `UART_RX_PIN`, `SPI1_SCK_PIN`, `UART0_RX_PIN` |
 | `G46`             | `GPIO46`     | `BMI270_CS`       |
 | `ADC11`           | `GPIO11`     |                   |
 | `ADC16`           | `GPIO16`     |                   |

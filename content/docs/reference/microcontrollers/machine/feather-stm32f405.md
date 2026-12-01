@@ -292,18 +292,6 @@ I2C fast mode (Fm) duty cycle
 
 ```go
 const (
-	// WatchdogMaxTimeout in milliseconds (32.768s)
-	//
-	// Timeout is based on 12-bit counter with /256 divider on
-	// 32.768kHz clock.  See 21.3.3 of RM0090 for table.
-	WatchdogMaxTimeout = ((0xfff + 1) * 256 * 1024) / 32768
-)
-```
-
-
-
-```go
-const (
 	// Mode Flag
 	PinOutput		PinMode	= 0
 	PinInput		PinMode	= PinInputFloating
@@ -596,6 +584,22 @@ const APB2_TIM_FREQ = APB2_FREQ * 2
 
 ```go
 const (
+	ResetUnknown	ResetCause	= iota
+	ResetPowerOn
+	ResetSoftware
+	ResetWatchdog
+	ResetBrownout
+	ResetDeepSleep
+	ResetDebug
+	ResetExternal
+	ResetOther
+)
+```
+
+
+
+```go
+const (
 	Mode0	= 0
 	Mode1	= 1
 	Mode2	= 2
@@ -622,6 +626,15 @@ const (
 )
 ```
 
+
+
+```go
+const WatchdogMaxTimeout = watchdog.MaxTimeout
+```
+
+WatchdogMaxTimeout is the maximum watchdog timeout in milliseconds.
+
+Deprecated: use watchdog.MaxTimeout from the machine/watchdog package.
 
 
 
@@ -715,14 +728,6 @@ var (
 
 ```go
 var Flash flashBlockDevice
-```
-
-
-
-```go
-var (
-	Watchdog = &watchdogImpl{}
-)
 ```
 
 
@@ -971,6 +976,15 @@ var (
 
 
 
+```go
+var Watchdog = &watchdogImpl{}
+```
+
+Watchdog provides access to the hardware watchdog.
+
+Deprecated: use the machine/watchdog package.
+
+
 
 
 
@@ -1139,6 +1153,31 @@ func ReceiveUSBControlPacket() ([cdcLineInfoSize]byte, error)
 ReceiveUSBControlPacket synchronously receives a CDC control OUT packet on EP0.
 
 
+### func ResetReason
+
+```go
+func ResetReason() ResetCause
+```
+
+ResetReason returns why the chip last reset.
+
+Except on F4 and F7, the chip reports power on and brownout with the same
+flag, so both return ResetPowerOn.
+
+
+### func ResetReasonRaw
+
+```go
+func ResetReasonRaw() uint32
+```
+
+ResetReasonRaw returns the chip specific reset flags.
+
+The flags add up over resets until cleared. The first call reads and clears
+them, and later calls return the same value. Call it early in main so that
+the next reset starts from a clean state.
+
+
 ### func SendUSBInPacket
 
 ```go
@@ -1245,7 +1284,7 @@ type BlockDevice interface {
 }
 ```
 
-BlockDevice is the raw device that is meant to store flash data.
+BlockDevice is a raw storage device, such as on-chip flash or a RAM disk.
 
 
 
@@ -1655,6 +1694,30 @@ PinMode sets the direction and pull mode of the pin. For example, PinOutput
 sets the pin as an output and PinInputPullup sets the pin as an input with a
 pull-up.
 
+
+
+
+
+## type ResetCause
+
+```go
+type ResetCause uint8
+```
+
+ResetCause is why the chip last reset.
+
+Ports that support it provide ResetReason, which returns the cause, and
+ResetReasonRaw, which returns the chip specific reset code.
+
+
+
+### func (ResetCause) String
+
+```go
+func (c ResetCause) String() string
+```
+
+String returns a short name for the reset cause.
 
 
 
@@ -2230,16 +2293,12 @@ SetStallEPOut stalls an OUT endpoint.
 ## type WatchdogConfig
 
 ```go
-type WatchdogConfig struct {
-	// The timeout (in milliseconds) before the watchdog fires.
-	//
-	// If the requested timeout exceeds `MaxTimeout` it will be rounded
-	// down.
-	TimeoutMillis uint32
-}
+type WatchdogConfig = watchdog.Config
 ```
 
 WatchdogConfig holds configuration for the watchdog timer.
+
+Deprecated: use watchdog.Config from the machine/watchdog package.
 
 
 
