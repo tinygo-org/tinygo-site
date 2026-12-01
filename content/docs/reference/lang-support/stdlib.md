@@ -32,10 +32,10 @@ compress/zlib |  <span style="color: green">✔</span> yes  |  <span style="colo
 container/heap |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 container/list |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 container/ring |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
-context |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#context)  | 
-crypto |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
+context |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
+crypto |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#crypto)  | 
 crypto/aes |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
-crypto/cipher |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#cryptocipher)  | 
+crypto/cipher |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 crypto/des |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 crypto/dsa |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 crypto/ecdh |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
@@ -58,7 +58,7 @@ crypto/sha1 |  <span style="color: green">✔</span> yes  |  <span style="color:
 crypto/sha256 |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#cryptosha256)  | 
 crypto/sha3 |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#cryptosha3)  | 
 crypto/sha512 |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#cryptosha512)  | 
-crypto/subtle |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#cryptosubtle)  | 
+crypto/subtle |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 crypto/tls |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 crypto/x509 |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#cryptox509)  | 
 crypto/x509/pkix |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
@@ -77,14 +77,14 @@ encoding/ascii85 |  <span style="color: green">✔</span> yes  |  <span style="c
 encoding/asn1 |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 encoding/base32 |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 encoding/base64 |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
-encoding/binary |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#encodingbinary)  | 
+encoding/binary |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 encoding/csv |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 encoding/gob |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#encodinggob)  | 
 encoding/hex |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 encoding/json |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#encodingjson)  | 
 encoding/json/jsontext |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#encodingjsonjsontext)  | 
 encoding/json/v2 |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#encodingjsonv2)  | 
-encoding/pem |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#encodingpem)  | 
+encoding/pem |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 encoding/xml |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#encodingxml)  | 
 errors |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 expvar |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
@@ -94,7 +94,7 @@ go/ast |  <span style="color: green">✔</span> yes  |  <span style="color: gree
 go/build |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#gobuild)  | 
 go/build/constraint |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#gobuildconstraint)  | 
 go/constant |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
-go/doc |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#godoc)  | 
+go/doc |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 go/doc/comment |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 go/format |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 go/importer |  [<span style="color: red">✗</span> no](#goimporter)  |  <span style="color: gray">✗</span> no  | 
@@ -113,9 +113,9 @@ hash/maphash |  [<span style="color: red">✗</span> no](#hashmaphash)  |  <span
 html |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 html/template |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#htmltemplate)  | 
 image |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
-image/color |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#imagecolor)  | 
+image/color |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 image/color/palette |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
-image/draw |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#imagedraw)  | 
+image/draw |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 image/gif |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 image/jpeg |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 image/png |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
@@ -130,10 +130,10 @@ log/syslog |  <span style="color: green">✔</span> yes  |  [<span style="color:
 maps |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 math |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 math/big |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#mathbig)  | 
-math/bits |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#mathbits)  | 
+math/bits |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 math/cmplx |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
-math/rand |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#mathrand)  | 
-math/rand/v2 |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#mathrandv2)  | 
+math/rand |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
+math/rand/v2 |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 mime |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#mime)  | 
 mime/multipart |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 mime/quotedprintable |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
@@ -149,9 +149,9 @@ net/http/pprof |  [<span style="color: red">✗</span> no](#nethttppprof)  |  <s
 net/mail |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 net/netip |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#netnetip)  | 
 net/rpc |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#netrpc)  | 
-net/rpc/jsonrpc |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#netrpcjsonrpc)  | 
+net/rpc/jsonrpc |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 net/smtp |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#netsmtp)  | 
-net/textproto |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#nettextproto)  | 
+net/textproto |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 net/url |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 os |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 os/exec |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#osexec)  | 
@@ -186,7 +186,7 @@ time |  <span style="color: green">✔</span> yes  |  [<span style="color: red">
 time/tzdata |  [<span style="color: red">✗</span> no](#timetzdata)  |  <span style="color: gray">✗</span> no  | 
 unicode |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 unicode/utf16 |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#unicodeutf16)  | 
-unicode/utf8 |  <span style="color: green">✔</span> yes  |  [<span style="color: red">✗</span> no](#unicodeutf8)  | 
+unicode/utf8 |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 unique |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 unsafe |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
 uuid |  <span style="color: green">✔</span> yes  |  <span style="color: green">✔</span> yes  | 
@@ -205,7 +205,7 @@ weak |  <span style="color: green">✔</span> yes  |  [<span style="color: red">
 The compiler gave the following error when running the tests for this package:
 
 
-    FAIL	bufio	0.000s
+    FAIL		0.000s
     # bufio_test
     /home/ron/.gvm/go/src/bufio/net_test.go:31:21: undefined: net.ListenUnix
     /home/ron/.gvm/go/src/bufio/net_test.go:70:25: undefined: net.DialUnix
@@ -224,10 +224,8 @@ The compiler gave the following error when running the tests for this package:
 
     --- FAIL: TestNewBufferShallow (0.00s)
         allocations occurred while shallow copying
-    --- FAIL: TestReplace (0.00s)
-        Replace("☺☻☹", "", "<>", -1) allocates 2.00 objects
     FAIL
-    FAIL	bytes	16.453s
+    FAIL	bytes	13.025s
 
 
 
@@ -252,36 +250,23 @@ The compiler gave the following error when running the tests for this package:
 
 
 
-## context
+
+
+## crypto
 
 
 
 The compiler gave the following error when running the tests for this package:
 
 
-    --- FAIL: TestAllocs (0.00s)
-        WithTimeout(bg, 5*time.Millisecond) allocs = 9.000000 want 8
+    --- FAIL: TestPureGoTag (0.05s)
+        import "crypto": unknown compiler "tinygo"
     FAIL
-    FAIL	context	0.031s
+    FAIL	crypto	0.144s
 
 
 
 
-
-
-
-
-
-
-## crypto/cipher
-
-
-
-The compiler gave the following error when running the tests for this package:
-
-
-    panic: unimplemented: (reflect.Type).Method()
-    FAIL	crypto/cipher	0.030s
 
 
 
@@ -303,10 +288,10 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    --- FAIL: TestAllocations (0.02s)
-        expected zero allocations, got 48.0
+    --- FAIL: TestAllocations (0.03s)
+        expected zero allocations, got 40.0
     FAIL
-    FAIL	crypto/ed25519	0.056s
+    FAIL	crypto/ed25519	0.211s
 
 
 
@@ -356,8 +341,10 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    panic: unimplemented: (reflect.Type).NumOut()
-    FAIL	crypto/rsa	0.009s
+    --- FAIL: TestAllocations (0.30s)
+        expected less than 10 allocations, got 5353.0
+    FAIL
+    FAIL	crypto/rsa	46.214s
 
 
 
@@ -374,11 +361,11 @@ The compiler gave the following error when running the tests for this package:
 
 
     --- FAIL: TestAllocations (0.00s)
-        allocs = 12, want 0
+        allocs = 9, want 0
     --- FAIL: TestAllocatonsWithTypeAsserts (0.00s)
         allocs = 5; want = 0
     FAIL
-    FAIL	crypto/sha256	0.041s
+    FAIL	crypto/sha256	0.035s
 
 
 
@@ -394,15 +381,15 @@ The compiler gave the following error when running the tests for this package:
 
     --- FAIL: TestAllocations (0.00s)
         --- FAIL: TestAllocations/New (0.00s)
-            expected zero allocations, got 5.0
+            expected zero allocations, got 4.0
         --- FAIL: TestAllocations/NewSHAKE (0.00s)
             expected zero allocations, got 3.0
         --- FAIL: TestAllocations/Sum (0.00s)
-            expected zero allocations, got 4.0
+            expected zero allocations, got 3.0
         --- FAIL: TestAllocations/SumSHAKE (0.00s)
             expected zero allocations, got 3.0
     FAIL
-    FAIL	crypto/sha3	5.863s
+    FAIL	crypto/sha3	4.830s
 
 
 
@@ -417,24 +404,11 @@ The compiler gave the following error when running the tests for this package:
 
 
     --- FAIL: TestAllocations (0.00s)
-        allocs = 13, want 0
+        allocs = 9, want 0
     FAIL
-    FAIL	crypto/sha512	0.041s
+    FAIL	crypto/sha512	0.034s
 
 
-
-
-
-
-## crypto/subtle
-
-
-
-The compiler gave the following error when running the tests for this package:
-
-
-    panic: unimplemented: (reflect.Type).NumIn()
-    FAIL	crypto/subtle	0.001s
 
 
 
@@ -467,10 +441,9 @@ The compiler gave the following error when running the tests for this package:
 
 
     --- FAIL: TestGrabConnAllocs (0.00s)
-    --- FAIL: TestGrabConnAllocs (0.00s)
         Conn.grabConn allocated 1 objects; want 0
     FAIL
-    FAIL	database/sql	0.334s
+    FAIL	database/sql	0.348s
 
 
 
@@ -501,33 +474,6 @@ The compiler gave the following error when running the tests for this package:
 
 
 
-
-
-
-
-## encoding/binary
-
-
-
-The compiler gave the following error when running the tests for this package:
-
-
-    --- FAIL: TestAppendAllocs (0.00s)
-        Append allocated 2 times instead of not allocating at all
-    --- FAIL: TestSizeAllocs (0.00s)
-        --- FAIL: TestSizeAllocs/binary.Struct (0.00s)
-            Expected no allocations, got 1
-        --- FAIL: TestSizeAllocs/*binary.Struct (0.00s)
-            Expected no allocations, got 1
-        --- FAIL: TestSizeAllocs/[]binary.Struct (0.00s)
-            Expected no allocations, got 1
-        --- FAIL: TestSizeAllocs/[]binary.Struct#01 (0.00s)
-            Expected no allocations, got 1
-        --- FAIL: TestSizeAllocs/[1]binary.Struct (0.00s)
-            Expected no allocations, got 1
-    FAIL
-    FAIL	encoding/binary	0.017s
-    [...more lines following...]
 
 
 
@@ -543,8 +489,7 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    panic: unimplemented: reflect.ArrayOf()
-    FAIL	encoding/gob	3.125s
+    FAIL	encoding/gob	3.150s
 
 
 
@@ -560,8 +505,7 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    panic: unimplemented: reflect.SliceOf()
-    FAIL	encoding/json	0.013s
+    FAIL	encoding/json	0.131s
 
 
 
@@ -589,37 +533,9 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    FAIL	encoding/json/v2	0.000s
-    # encoding/json/v2_test
-    too many levels of pointers for typecode: *****bool
-    too many levels of pointers for typecode: ******bool
-    too many levels of pointers for typecode: *******bool
-    too many levels of pointers for typecode: ********bool
-    too many levels of pointers for typecode: *********bool
-    too many levels of pointers for typecode: **********bool
-    too many levels of pointers for typecode: ***********bool
-    too many levels of pointers for typecode: *****bool
-    too many levels of pointers for typecode: ******bool
-    too many levels of pointers for typecode: *******bool
-    too many levels of pointers for typecode: ********bool
-    too many levels of pointers for typecode: *********bool
-    too many levels of pointers for typecode: **********bool
-    [...more lines following...]
+    FAIL	encoding/json/v2	0.010s
 
 
-
-
-
-
-## encoding/pem
-
-
-
-The compiler gave the following error when running the tests for this package:
-
-
-    panic: unimplemented: (reflect.Type).NumOut()
-    FAIL	encoding/pem	0.624s
 
 
 
@@ -633,7 +549,7 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    FAIL	encoding/xml	104.859s
+    FAIL	encoding/xml	91.196s
 
 
 
@@ -651,22 +567,11 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    --- FAIL: TestExitCode (0.00s)
-        unexpected exit code for test case {flag:-h flagHandle: expectExit:0} 
-            : got -1, expect 0
-        unexpected exit code for test case {flag:-help flagHandle: expectExit:0} 
-            : got -1, expect 0
-        unexpected exit code for test case {flag:-undefined flagHandle: expectExit:2} 
-            : got -1, expect 2
-        unexpected exit code for test case {flag:-h flagHandle:h expectExit:123} 
-            : got -1, expect 123
-        unexpected exit code for test case {flag:-help flagHandle:help expectExit:123} 
-            : got -1, expect 123
     --- FAIL: TestDefineAfterSet (0.00s)
         DefineAfterSet
             : expected panic("flag myFlag set at .*/flag_test.go:.* before being defined"), but got panic("flag myFlag set at ?:0 before being defined")
     FAIL
-    [...more lines following...]
+    FAIL	flag	0.009s
 
 
 
@@ -680,8 +585,7 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    panic: unimplemented: (reflect.Value).Method()
-    FAIL	fmt	0.001s
+    FAIL	fmt	0.039s
 
 
 
@@ -703,15 +607,15 @@ The compiler gave the following error when running the tests for this package:
         import ".": unknown compiler "tinygo"
     --- FAIL: TestImportCmd (0.00s)
         import "cmd/internal/objfile": unknown compiler "tinygo"
+    --- FAIL: TestImportDirNotExist (0.01s)
+        --- FAIL: TestImportDirNotExist/GO111MODULE=on (0.01s)
+            Import(full, 0) got error: "go/build: go list go/build/doesnotexist: exit status 2\ninvalid value \"tinygo\" for flag -compiler: unknown compiler \"tinygo\"\nusage: go list [-f format] [-json] [-m] [list flags] [build flags] [packages]\nRun 'go help list' for details.\n\n", want "cannot find package" or "is not in std" error
+            Import(full, FindOnly) got error: "go/build: go list go/build/doesnotexist: exit status 2\ninvalid value \"tinygo\" for flag -compiler: unknown compiler \"tinygo\"\nusage: go list [-f format] [-json] [-m] [list flags] [build flags] [packages]\nRun 'go help list' for details.\n\n", want "cannot find package" or "is not in std" error
     --- FAIL: TestImportVendor (0.00s)
         cannot find vendored c/d from testdata src/a/b directory: import "c/d": unknown compiler "tinygo"
+    --- FAIL: TestImportPackageOutsideModule (0.00s)
+        error when importing package when no go.mod is present: got "go/build: go list example.com/p: exit status 2\ninvalid value \"tinygo\" for flag -compiler: unknown compiler \"tinygo\"\nusage: go list [-f format] [-json] [-m] [list flags] [build flags] [packages]\nRun 'go help list' for details.\n\n"; want "go.mod file not found in current directory or any parent directory"
     --- FAIL: TestIssue23594 (0.00s)
-        could not import testdata: import ".": unknown compiler "tinygo"
-    --- FAIL: TestCgoImportsIgnored (0.00s)
-        import ".": unknown compiler "tinygo"
-    --- FAIL: TestAllTags (0.00s)
-        import ".": unknown compiler "tinygo"
-    --- FAIL: TestAllTagsNonSourceFile (0.00s)
     [...more lines following...]
 
 
@@ -726,24 +630,11 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    FAIL	go/build/constraint	0.009s
+    FAIL	go/build/constraint	0.010s
 
 
 
 
-
-
-
-
-## go/doc
-
-
-
-The compiler gave the following error when running the tests for this package:
-
-
-    panic: unimplemented: (reflect.Type).NumOut()
-    FAIL	go/doc	0.001s
 
 
 
@@ -772,7 +663,7 @@ This package cannot be imported because the following dependencies cannot be com
 The compiler gave the following error when running the tests for this package:
 
 
-    FAIL	go/parser	0.031s
+    FAIL	go/parser	0.030s
 
 
 
@@ -786,7 +677,7 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    FAIL	go/printer	0.036s
+    FAIL	go/printer	0.065s
 
 
 
@@ -858,8 +749,7 @@ The compiler gave the following error when this package was imported:
 The compiler gave the following error when running the tests for this package:
 
 
-    panic: unimplemented: (reflect.Type).NumOut()
-    FAIL	html/template	0.002s
+    FAIL	html/template	0.073s
 
 
 
@@ -868,32 +758,6 @@ The compiler gave the following error when running the tests for this package:
 
 
 
-## image/color
-
-
-
-The compiler gave the following error when running the tests for this package:
-
-
-    panic: unimplemented: (reflect.Type).NumIn()
-    FAIL	image/color	0.001s
-
-
-
-
-
-
-
-
-## image/draw
-
-
-
-The compiler gave the following error when running the tests for this package:
-
-
-    panic: unimplemented: (reflect.Type).NumIn()
-    FAIL	image/draw	0.030s
 
 
 
@@ -922,7 +786,7 @@ The compiler gave the following error when running the tests for this package:
     --- FAIL: TestMultiReaderFreesExhaustedReaders (5.00s)
         timeout waiting for collection of buf1
     FAIL
-    FAIL	io	5.035s
+    FAIL	io	5.037s
 
 
 
@@ -949,14 +813,14 @@ The compiler gave the following error when running the tests for this package:
         log output should match "^[A-Za-z0-9_\\-]+\\.go:(67|69): hello 23 world$" is "???:0: hello 23 world"
         log output should match "^[A-Za-z0-9_\\-]+\\.go:(67|69): hello 23 world$" is "???:0: hello 23 world"
         log output should match "^[A-Za-z0-9_\\-]+\\.go:(67|69): hello 23 world$" is "???:0: hello 23 world"
-        log output should match "^XXX[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9]\\.[0-9][0-9][0-9][0-9][0-9][0-9] .*/[A-Za-z0-9_\\-]+\\.go:(67|69): hello 23 world$" is "XXX2026/10/28 10:05:26.961716 ???:0: hello 23 world"
-        log output should match "^XXX[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9]\\.[0-9][0-9][0-9][0-9][0-9][0-9] .*/[A-Za-z0-9_\\-]+\\.go:(67|69): hello 23 world$" is "XXX2026/10/28 10:05:26.961864 ???:0: hello 23 world"
-        log output should match "^XXX[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9]\\.[0-9][0-9][0-9][0-9][0-9][0-9] [A-Za-z0-9_\\-]+\\.go:(67|69): hello 23 world$" is "XXX2026/10/28 10:05:26.961907 ???:0: hello 23 world"
-        log output should match "^XXX[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9]\\.[0-9][0-9][0-9][0-9][0-9][0-9] [A-Za-z0-9_\\-]+\\.go:(67|69): hello 23 world$" is "XXX2026/10/28 10:05:26.962072 ???:0: hello 23 world"
-        log output should match "^[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9]\\.[0-9][0-9][0-9][0-9][0-9][0-9] .*/[A-Za-z0-9_\\-]+\\.go:(67|69): XXXhello 23 world$" is "2026/10/28 10:05:26.962217 ???:0: XXXhello 23 world"
-        log output should match "^[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9]\\.[0-9][0-9][0-9][0-9][0-9][0-9] .*/[A-Za-z0-9_\\-]+\\.go:(67|69): XXXhello 23 world$" is "2026/10/28 10:05:26.962258 ???:0: XXXhello 23 world"
-        log output should match "^[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9]\\.[0-9][0-9][0-9][0-9][0-9][0-9] [A-Za-z0-9_\\-]+\\.go:(67|69): XXXhello 23 world$" is "2026/10/28 10:05:26.962490 ???:0: XXXhello 23 world"
-        log output should match "^[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9]\\.[0-9][0-9][0-9][0-9][0-9][0-9] [A-Za-z0-9_\\-]+\\.go:(67|69): XXXhello 23 world$" is "2026/10/28 10:05:26.962543 ???:0: XXXhello 23 world"
+        log output should match "^XXX[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9]\\.[0-9][0-9][0-9][0-9][0-9][0-9] .*/[A-Za-z0-9_\\-]+\\.go:(67|69): hello 23 world$" is "XXX2026/12/01 21:30:01.019702 ???:0: hello 23 world"
+        log output should match "^XXX[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9]\\.[0-9][0-9][0-9][0-9][0-9][0-9] .*/[A-Za-z0-9_\\-]+\\.go:(67|69): hello 23 world$" is "XXX2026/12/01 21:30:01.019788 ???:0: hello 23 world"
+        log output should match "^XXX[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9]\\.[0-9][0-9][0-9][0-9][0-9][0-9] [A-Za-z0-9_\\-]+\\.go:(67|69): hello 23 world$" is "XXX2026/12/01 21:30:01.019824 ???:0: hello 23 world"
+        log output should match "^XXX[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9]\\.[0-9][0-9][0-9][0-9][0-9][0-9] [A-Za-z0-9_\\-]+\\.go:(67|69): hello 23 world$" is "XXX2026/12/01 21:30:01.019853 ???:0: hello 23 world"
+        log output should match "^[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9]\\.[0-9][0-9][0-9][0-9][0-9][0-9] .*/[A-Za-z0-9_\\-]+\\.go:(67|69): XXXhello 23 world$" is "2026/12/01 21:30:01.019879 ???:0: XXXhello 23 world"
+        log output should match "^[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9]\\.[0-9][0-9][0-9][0-9][0-9][0-9] .*/[A-Za-z0-9_\\-]+\\.go:(67|69): XXXhello 23 world$" is "2026/12/01 21:30:01.019964 ???:0: XXXhello 23 world"
+        log output should match "^[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9]\\.[0-9][0-9][0-9][0-9][0-9][0-9] [A-Za-z0-9_\\-]+\\.go:(67|69): XXXhello 23 world$" is "2026/12/01 21:30:01.019990 ???:0: XXXhello 23 world"
+        log output should match "^[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9]\\.[0-9][0-9][0-9][0-9][0-9][0-9] [A-Za-z0-9_\\-]+\\.go:(67|69): XXXhello 23 world$" is "2026/12/01 21:30:01.020011 ???:0: XXXhello 23 world"
     [...more lines following...]
 
 
@@ -986,7 +850,7 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    FAIL	log/syslog	0.000s
+    FAIL		0.000s
     # log/syslog
     /home/ron/.gvm/go/src/log/syslog/syslog_test.go:35:21: oe.Temporary undefined (type *net.OpError has no field or method Temporary)
 
@@ -1006,33 +870,16 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    panic: unimplemented: (reflect.Type).NumOut()
-    FAIL	math/big	2.924s
-
-
-
-
-
-
-## math/bits
-
-
-
-The compiler gave the following error when running the tests for this package:
-
-
-    --- FAIL: TestDivPanicOverflow (0.00s)
-        Div should have panicked when y<=hi
-    --- FAIL: TestDiv32PanicOverflow (0.00s)
-        Div32 should have panicked when y<=hi
-    --- FAIL: TestDiv64PanicOverflow (0.00s)
-        Div64 should have panicked when y<=hi
-    --- FAIL: TestDivPanicZero (0.00s)
-        Div should have panicked when y==0
-    --- FAIL: TestDiv64PanicZero (0.00s)
-        Div64 should have panicked when y==0
+    --- FAIL: TestNewIntAllocs (0.00s)
+        x.Add(x, NewInt(0)), wanted 0 allocations, got 1.000000
+        x.Add(x, NewInt(7)), wanted 0 allocations, got 2.000000
+        x.Add(x, NewInt(-7)), wanted 0 allocations, got 2.000000
+        x.Add(x, NewInt(1073741824)), wanted 0 allocations, got 2.000000
+        x.Add(x, NewInt(-1073741824)), wanted 0 allocations, got 2.000000
+        x.Add(x, NewInt(1125899906842624)), wanted 0 allocations, got 2.000000
+        x.Add(x, NewInt(-1125899906842624)), wanted 0 allocations, got 2.000000
     FAIL
-    FAIL	math/bits	0.004s
+    FAIL	math/big	8.937s
 
 
 
@@ -1041,30 +888,6 @@ The compiler gave the following error when running the tests for this package:
 
 
 
-## math/rand
-
-
-
-The compiler gave the following error when running the tests for this package:
-
-
-    panic: unimplemented: (reflect.Type).Method()
-    FAIL	math/rand	2.554s
-
-
-
-
-
-
-## math/rand/v2
-
-
-
-The compiler gave the following error when running the tests for this package:
-
-
-    panic: unimplemented: (reflect.Type).Method()
-    FAIL	math/rand/v2	3.258s
 
 
 
@@ -1078,10 +901,10 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    --- FAIL: TestLookupMallocs (0.01s)
-        allocs = 8; want 0
+    --- FAIL: TestLookupMallocs (0.02s)
+        allocs = 5; want 0
     FAIL
-    FAIL	mime	0.014s
+    FAIL	mime	0.026s
 
 
 
@@ -1103,7 +926,7 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when this package was imported:
 
 
-    ../../../../../tmp/tinygo-test-2890488929/main.go:2:8: package net/http/cgi is not in std (/home/ron/.cache/tinygo/goroot-ac4068a6489958ecb95f4df13bde78c90c2dca0d44b6939aff6b6ab2093d36ba/src/net/http/cgi)
+    ../../../../../tmp/tinygo-test-3498287157/main.go:2:8: package net/http/cgi is not in std (/home/ron/.cache/tinygo/goroot-ac4f0084e2fed2eb2cb6bb93494f8ddc08217e608aab461aa4c7231e26c274a0/src/net/http/cgi)
 
 
 
@@ -1117,7 +940,7 @@ The compiler gave the following error when this package was imported:
 The compiler gave the following error when this package was imported:
 
 
-    ../../../../../tmp/tinygo-test-9674280/main.go:2:8: package net/http/cookiejar is not in std (/home/ron/.cache/tinygo/goroot-ac4068a6489958ecb95f4df13bde78c90c2dca0d44b6939aff6b6ab2093d36ba/src/net/http/cookiejar)
+    ../../../../../tmp/tinygo-test-1676042533/main.go:2:8: package net/http/cookiejar is not in std (/home/ron/.cache/tinygo/goroot-ac4f0084e2fed2eb2cb6bb93494f8ddc08217e608aab461aa4c7231e26c274a0/src/net/http/cookiejar)
 
 
 
@@ -1176,10 +999,10 @@ The compiler gave the following error when running the tests for this package:
             allocs = 1; want 0
         --- FAIL: TestNoAllocs/Addr.IsPrivate (0.00s)
             allocs = 1; want 0
-    --- FAIL: TestAddrStringAllocs (0.00s)
-        --- FAIL: TestAddrStringAllocs/ipv4 (0.00s)
-            allocs=2, want 1
-        --- FAIL: TestAddrStringAllocs/ipv6 (0.00s)
+    --- FAIL: TestAddrStringAllocs (0.02s)
+        --- FAIL: TestAddrStringAllocs/ipv6 (0.01s)
+            allocs=28, want 1
+        --- FAIL: TestAddrStringAllocs/ipv6+zone (0.00s)
     [...more lines following...]
 
 
@@ -1194,23 +1017,24 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    panic: type assert failed
-    FAIL	net/rpc	0.002s
+    2026/12/01 21:37:15 Test RPC server listening on 127.0.0.1:0
+    2026/12/01 21:37:15 Test HTTP RPC server listening on 127.0.0.1:0
+    2026/12/01 21:37:15 NewServer test RPC server listening on 127.0.0.1:0
+    2026/12/01 21:37:15 rpc.Register: type ReplyNotPointer has no exported methods of suitable type
+    2026/12/01 21:37:15 rpc.Register: type ArgNotPublic has no exported methods of suitable type
+    2026/12/01 21:37:15 rpc.Register: type ReplyNotPublic has no exported methods of suitable type
+    2026/12/01 21:37:15 rpc.Register: type NeedsPtrType has no exported methods of suitable type (hint: pass a pointer to value of that type)
+    2026/12/01 21:37:15 rpc.Serve: accept:bad file descriptor
+    --- FAIL: TestGobError (0.00s)
+        expected `reading body unexpected EOF', got connection refused
+    --- FAIL: TestRPC (0.00s)
+        dialing connection refused
+    --- FAIL: TestHTTP (0.00s)
+        dialing connection refused
+    --- FAIL: TestBuiltinTypes (0.00s)
+    [...more lines following...]
 
 
-
-
-
-
-## net/rpc/jsonrpc
-
-
-
-The compiler gave the following error when running the tests for this package:
-
-
-    panic: unimplemented: (reflect.Type).Method()
-    FAIL	net/rpc/jsonrpc	0.001s
 
 
 
@@ -1224,7 +1048,7 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    FAIL	net/smtp	0.000s
+    FAIL		0.000s
     # net/smtp
     /home/ron/.gvm/go/src/net/smtp/smtp_test.go:622:19: undefined: tls.X509KeyPair
     /home/ron/.gvm/go/src/net/smtp/smtp_test.go:629:17: undefined: tls.Listen
@@ -1233,21 +1057,6 @@ The compiler gave the following error when running the tests for this package:
     /home/ron/.gvm/go/src/net/smtp/smtp_test.go:1080:24: undefined: tls.X509KeyPair
 
 
-
-
-
-
-## net/textproto
-
-
-
-The compiler gave the following error when running the tests for this package:
-
-
-    --- FAIL: TestCommonHeaders (0.00s)
-        canonicalMIMEHeaderKey allocs = 1; want 0
-    FAIL
-    FAIL	net/textproto	0.009s
 
 
 
@@ -1266,8 +1075,12 @@ The compiler gave the following error when running the tests for this package:
 
 
     FAIL		0.000s
-    package os/exec_test
-    	imports internal/poll: build constraints exclude all Go files in /home/ron/.cache/tinygo/goroot-ac4068a6489958ecb95f4df13bde78c90c2dca0d44b6939aff6b6ab2093d36ba/src/internal/poll
+    # os/exec_test
+    /home/ron/.gvm/go/src/os/exec/exec_test.go:260:17: undefined: net.FileListener
+    /home/ron/.gvm/go/src/os/exec/exec_test.go:704:34: ln.(*net.TCPListener).File undefined (type *net.TCPListener has no field or method File)
+    /home/ron/.gvm/go/src/os/exec/exec_test.go:709:18: undefined: net.FileListener
+    /home/ron/.gvm/go/src/os/exec/exec_test.go:720:5: ts.StartTLS undefined (type *httptest.Server has no field or method StartTLS)
+    /home/ron/.gvm/go/src/os/exec/exec_test.go:809:35: ln.(*net.TCPListener).File undefined (type *net.TCPListener has no field or method File)
 
 
 
@@ -1281,7 +1094,7 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    FAIL	os/signal	0.000s
+    FAIL		0.000s
     # internal/testpty
     warning: future releases of the clang compiler will prefer GCC installations containing libstdc++ include directories; '/../lib/gcc/x86_64-linux-gnu/13' would be chosen over '/../lib/gcc/x86_64-linux-gnu/14'
     warning: future releases of the clang compiler will prefer GCC installations containing libstdc++ include directories; '/../lib/gcc/x86_64-linux-gnu/13' would be chosen over '/../lib/gcc/x86_64-linux-gnu/14'
@@ -1335,21 +1148,9 @@ The compiler gave the following error when running the tests for this package:
 
 
     --- FAIL: TestMapIterSet (0.00s)
-        wanted 0 alloc, got 44
-    --- FAIL: TestDeepEqualAllocs (0.01s)
-        --- FAIL: TestDeepEqualAllocs/int8 (0.00s)
-            DeepEqual(99, 99) allocated 2 times
-        --- FAIL: TestDeepEqualAllocs/[]int8 (0.00s)
-            DeepEqual([99], [99]) allocated 2 times
-        --- FAIL: TestDeepEqualAllocs/int16 (0.00s)
-            DeepEqual(99, 99) allocated 2 times
-        --- FAIL: TestDeepEqualAllocs/[]int16 (0.00s)
-            DeepEqual([99], [99]) allocated 2 times
-        --- FAIL: TestDeepEqualAllocs/int32 (0.00s)
-            DeepEqual(99, 99) allocated 2 times
-        --- FAIL: TestDeepEqualAllocs/[]int32 (0.00s)
-            DeepEqual([99], [99]) allocated 2 times
-    [...more lines following...]
+        wanted 0 alloc, got 48
+    FAIL
+    FAIL	reflect	0.358s
 
 
 
@@ -1363,7 +1164,7 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    FAIL	regexp	1.266s
+    FAIL	regexp	0.422s
 
 
 
@@ -1380,7 +1181,7 @@ The compiler gave the following error when running the tests for this package:
 
 
     --- FAIL: TestInsert (0.00s)
-        too many allocations inserting 50 elements: got 59, want less than 25
+        too many allocations inserting 50 elements: got 61, want less than 25
     --- FAIL: TestGrow (0.00s)
         Grow should allocate once when given insufficient capacity; allocated 2 times
     --- FAIL: TestConcat (0.00s)
@@ -1388,7 +1189,7 @@ The compiler gave the following error when running the tests for this package:
         Concat([[1] [2]]) allocated 2 times; want 1
         Concat([[1] [] [2]]) allocated 2 times; want 1
     FAIL
-    FAIL	slices	0.785s
+    FAIL	slices	0.140s
 
 
 
@@ -1405,7 +1206,7 @@ The compiler gave the following error when running the tests for this package:
     --- FAIL: TestSearchWrappersDontAlloc (0.00s)
         expected no allocs for runSearchWrappers, got 18
     FAIL
-    FAIL	sort	0.691s
+    FAIL	sort	0.320s
 
 
 
@@ -1419,8 +1220,7 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    --- FAIL: TestCountMallocs (2.83s)
-        AppendInt(localBuf[:0], 123, 10): 1 allocs, want <=0
+    --- FAIL: TestCountMallocs (3.58s)
         AppendFloat(localBuf[:0], 1.23, 'g', 5, 64): 1 allocs, want <=0
     --- FAIL: TestAllocationsFromBytes (0.00s)
         --- FAIL: TestAllocationsFromBytes/Atoi (0.00s)
@@ -1434,6 +1234,7 @@ The compiler gave the following error when running the tests for this package:
         --- FAIL: TestAllocationsFromBytes/ParseFloat (0.00s)
             got 1 allocs, want 0 allocs
         --- FAIL: TestAllocationsFromBytes/ParseComplex (0.00s)
+            got 1 allocs, want 0 allocs
     [...more lines following...]
 
 
@@ -1483,7 +1284,7 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    FAIL	syscall	0.000s
+    FAIL		0.000s
     # syscall_test
     /home/ron/.gvm/go/src/syscall/creds_test.go:53:19: undefined: net.FileConn
     /home/ron/.gvm/go/src/syscall/creds_test.go:60:19: undefined: net.FileConn
@@ -1511,8 +1312,7 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    panic: unimplemented: (reflect.Type).NumIn()
-    FAIL	testing/quick	0.001s
+    FAIL	testing/quick	0.020s
 
 
 
@@ -1542,7 +1342,7 @@ The compiler gave the following error when running the tests for this package:
 
 
     panic: deadlock: all goroutines in bubble are blocked
-    FAIL	testing/synctest	0.482s
+    FAIL	testing/synctest	0.173s
 
 
 
@@ -1560,8 +1360,7 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    panic: unimplemented: (reflect.Type).NumOut()
-    FAIL	text/template	0.001s
+    FAIL	text/template	0.013s
 
 
 
@@ -1577,8 +1376,22 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when running the tests for this package:
 
 
-    panic: unimplemented: (reflect.Type).NumOut()
-    FAIL	time	0.008s
+    --- FAIL: TestTimerGC (6.03s)
+        --- FAIL: TestTimerGC/After (1.00s)
+            After did not get GC'ed: 40000 allocations
+            after a sleep: 40012 allocations
+        --- FAIL: TestTimerGC/Tick (1.00s)
+            Tick did not get GC'ed: 40000 allocations
+            after a sleep: 40012 allocations
+        --- FAIL: TestTimerGC/NewTimer (1.00s)
+            NewTimer did not get GC'ed: 40000 allocations
+            after a sleep: 40011 allocations
+        --- FAIL: TestTimerGC/NewTicker (1.00s)
+            NewTicker did not get GC'ed: 40000 allocations
+            after a sleep: 40011 allocations
+        --- FAIL: TestTimerGC/NewTimerStop (1.01s)
+            NewTimerStop did not get GC'ed: 30001 allocations
+    [...more lines following...]
 
 
 
@@ -1592,7 +1405,7 @@ The compiler gave the following error when running the tests for this package:
 The compiler gave the following error when this package was imported:
 
 
-    /home/ron/Development/tinygo/tinygo-122/src/runtime/runtime.go:24: linker could not find symbol time.registerLoadFromEmbeddedTZData
+    /home/ron/Development/tinygo/tinygo-122/src/runtime/runtime.go:25: linker could not find symbol time.registerLoadFromEmbeddedTZData
 
 
 
@@ -1617,21 +1430,6 @@ The compiler gave the following error when running the tests for this package:
     FAIL	unicode/utf16	0.002s
 
 
-
-
-
-
-## unicode/utf8
-
-
-
-The compiler gave the following error when running the tests for this package:
-
-
-    --- FAIL: TestRuneCountNonASCIIAllocation (0.00s)
-        unexpected RuneCount allocation, got 1, want 0
-    FAIL
-    FAIL	unicode/utf8	0.003s
 
 
 
