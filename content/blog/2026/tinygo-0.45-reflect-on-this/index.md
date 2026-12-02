@@ -11,23 +11,23 @@ description: >
 ![Waveshare ESP32-C6-LCD-1.47 running TinyGo](./esp32c6-display.gif)
 {.full-width}
 
-The [TinyGo 0.45 release](https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0) is here, just in time to keep you busy through the holidays. It is a big one with over 560 commits. The compiler is faster, your programs are faster, and a lot more Go code now compiles and runs without any changes at all. We also have new hardware, new tools, and some love for the boards that have been around for a while.
+The [TinyGo 0.45 release](https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0) is here, just in time to keep you busy through the holidays. It is a big one with over 560 commits. The compiler is faster, your programs are faster, and a lot more Go code now compiles and runs without any changes at all. We also have new hardware, new tools, and some love for the venerable boards that have been around for a while.
 
 One note before we start. TinyGo 0.45 requires Go 1.26 or newer. See the [Go compatibility matrix](/docs/reference/go-compat-matrix/) for the details.
 
 ## Faster, With More Go
 
-We put a lot of work into the compiler itself this time. It now creates common types, constants, and attributes only once, it avoids a lot of copying, and the loader typechecks independent packages more quickly. The `interp` package also uses less time and memory per call. You will notice it on bigger programs.
+As usual, we put a lot of work into the compiler itself, but this release goes a lot further. It now creates common types, constants, and attributes only once, it avoids a lot of copying, and the loader typechecks independent packages more quickly. The `interp` package also uses less time and memory per call. You will really notice it reduce compile times on bigger programs.
 
 The code that the compiler produces got faster too. Escape analysis is smarter, so more values stay on the stack instead of going to the heap. Read-only uses of a `[]byte` no longer need a copy to a `string`. Interface method calls and type asserts now switch on a type ID. Comparing a string to `""` is now just a length check, and zeroing a slice in a loop becomes a single `memset`.
 
-The runtime is not left out. The heap now grows before it gets too full, timers live in a binary min-heap, and the GC works through its block states a byte at a time. On hosted targets, slices now grow the same way that they do in "Big" Go.
+The runtime is not left out of the performance upgrade bonanza. The heap now grows before it gets too full, timers live in a binary min-heap, and the GC works through its block states a byte at a time. On hosted targets, slices now grow the same way that they do in "Big" Go.
 
 ### Reflect On This
 
-The `reflect` package has always been one of the trickiest parts of Go for TinyGo to support. Not anymore! This release adds `SliceOf`, `MapOf`, `ArrayOf`, `ChanOf`, `StructOf`, and `FuncOf`. You can call functions and methods with `Value.Call` and `CallSlice`, build new functions with `MakeFunc`, and do channel operations. Iterators work with `Seq` and `Seq2` too.
+The `reflect` package has always been one of the trickiest parts of Go for TinyGo to support. This release adds `SliceOf`, `MapOf`, `ArrayOf`, `ChanOf`, `StructOf`, and `FuncOf`. You can call functions and methods with `Value.Call` and `CallSlice`, build new functions with `MakeFunc`, and do channel operations. Iterators work with `Seq` and `Seq2` too.
 
-Lots of existing Go packages lean on reflection, so this means that many more of them now just work with TinyGo.
+Lots of existing Go packages lean on reflection, so this means that many more of them now just work with TinyGo. Give it a try on your own code, you will like what you see.
 
 ### Standard Library
 
@@ -40,15 +40,15 @@ On Linux, the `os` package now starts processes using `posix_spawn`, and support
 ![Waveshare ESP32-P4-Module-DEV-KIT drawing a Mandelbrot set with TinyGo](./esp32p4-display.gif)
 {.full-width}
 
-Our support for the extremely popular [Espressif](https://www.espressif.com/) chips keep getting better with every release, and 0.45 is no exception.
+Our support for the extremely popular [Espressif](https://www.espressif.com/) chips keeps getting better with every release, and 0.45 is no exception.
 
-We are very happy to welcome the new ESP32-P4 to the family! This is a powerful RISC-V chip, and TinyGo runs it at 360 MHz. The initial support includes USB serial, PSRAM, GDMA, clock control, I2C, SPI, the FPU, and the `cores` scheduler so you can use more than one core. There are three new ESP32-P4 boards to choose from:
+We are very happy to welcome the new ESP32-P4 to the family! This is a powerful RISC-V chip intended for Human-Machine Interface (HMI) applications, and TinyGo runs it at 360 MHz. The initial support includes USB serial, PSRAM, GDMA, clock control, I2C, SPI, the FPU, and the `cores` scheduler so you can achieve maximum performance. There are three new ESP32-P4 boards to choose from:
 
 * [Waveshare ESP32-P4-NANO](https://www.waveshare.com/esp32-p4-nano.htm)
 * [Elecrow CrowPanel ESP32-P4 10.1](https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html)
 * [Waveshare ESP32-P4-Module-DEV-KIT](https://www.waveshare.com/esp32-p4-module-dev-kit.htm)
 
-The more modern ESP32-family processors such as ESP32-C3, ESP32-C6, and ESP32-S3 also picked up lots of new features:
+Other modern ESP32-family processors such as ESP32-C3, ESP32-C6, and ESP32-S3 also picked up lots of new features:
 
 * A new `machine/watchdog` package, with watchdog support.
 * `CPUReset` and `ResetReason` so you can find out why your board restarted
@@ -57,7 +57,7 @@ The more modern ESP32-family processors such as ESP32-C3, ESP32-C6, and ESP32-S3
 * PWM, SPI, `machine.Flash`, and the true random number generator on the ESP32-C6
 * Octal PSRAM support on the ESP32-S3, and `CPUFrequency` for all ESP32-S3 boards
 
-We also fixed a large number of issues with I2C, UART, and SPI across the ESP32xx family. Most of the code for these peripherals is now shared between the chips, which means that a fix for one is a fix for all of them.
+We also fixed a large number of issues with I2C, UART, and SPI across the ESP32xx family. Most of the code for these peripherals is now shared between the chips, which will help as we continue to add more supported processors..
 
 New ESP32xx boards in this release:
 
@@ -85,9 +85,9 @@ Other RP2040 and RP2350 improvements include:
 ![Freetronics EtherMega, an Arduino Mega 2560 compatible board, wired up for testing with TinyGo](./arduino-mega-2560.jpg)
 {.full-width}
 
-Not every board in your drawer is brand new, and that is more than fine with us.
+Not every board in your drawer is brand new, and that is more than fine with us. Welcome to the club! Many are still working perfectly, and we want to help get all we can out of this treasure trove of usable gear.
 
-The classic ESP32 can now use both of its cores with the `cores` scheduler. It also has PSRAM support for WROVER modules, a hardware random number generator with `GetRNG`, watchdog support, and capacitive touch.
+The classic ESP32 can now use both of its cores with the `cores` scheduler. It also has PSRAM support for WROVER modules, a hardware random number generator with `GetRNG`, watchdog support, and capacitive touch. Dust 'em off and put them to work!
 
 The AVR based Arduino boards got a lot of attention as well. I2C is much more reliable, with fixes for NACK detection, stop conditions, the address probe, the prescaler, and pull-ups. The ATmega1280, ATmega2560, and ATmega1284P now have `I2C0`, and SPI0 works on them too. The serial monitor now opens at 9600 baud for ATmega targets, so you see your output right away instead of garbage.
 
