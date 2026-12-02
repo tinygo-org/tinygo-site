@@ -25,6 +25,9 @@ noClasses = false
 [markup.goldmark.renderer]
 unsafe = true
 
+[markup.goldmark.parser.attribute]
+block = true
+
 # Everything below this are Site Params
 [params]
 copyright = "The TinyGo Authors"
