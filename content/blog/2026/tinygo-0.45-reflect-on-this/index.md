@@ -57,7 +57,7 @@ Other modern ESP32-family processors such as ESP32-C3, ESP32-C6, and ESP32-S3 al
 * PWM, SPI, `machine.Flash`, and the true random number generator on the ESP32-C6
 * Octal PSRAM support on the ESP32-S3, and `CPUFrequency` for all ESP32-S3 boards
 
-We also fixed a large number of issues with I2C, UART, and SPI across the ESP32xx family. Most of the code for these peripherals is now shared between the chips, which will help as we continue to add more supported processors..
+We also fixed a large number of issues with I2C, UART, and SPI across the ESP32xx family. Most of the code for these peripherals is now shared between the chips, which will help as we continue to add more supported processors.
 
 New ESP32xx boards in this release:
 
