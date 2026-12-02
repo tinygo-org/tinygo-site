@@ -69,7 +69,7 @@ New ESP32xx boards in this release:
 
 The `cores` scheduler on the RP2040 and RP2350 had a real workout since our last release, and it is now even more solid. Interrupts are masked while the scheduler lock is held, a deadlock when the timer queue grew has been fixed, and the GC now scans the stack of the goroutine that is running. The multicore code for waiting, waking, sleeping, spinlocks, and the GC is now shared between all of the targets that support `cores`.
 
-An upcoming release will leave `cores` on as the default for all boards that support it, for now you need to choose it when you compile using the `-scheduler=cores` flag.
+An upcoming release will leave `cores` on as the default for all boards that support it. For now you need to choose it when you compile using the `-scheduler=cores` flag.
 
 Other RP2040 and RP2350 improvements include:
 
