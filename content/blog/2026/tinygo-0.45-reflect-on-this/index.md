@@ -69,6 +69,8 @@ New ESP32xx boards in this release:
 
 The `cores` scheduler on the RP2040 and RP2350 had a real workout since our last release, and it is now even more solid. Interrupts are masked while the scheduler lock is held, a deadlock when the timer queue grew has been fixed, and the GC now scans the stack of the goroutine that is running. The multicore code for waiting, waking, sleeping, spinlocks, and the GC is now shared between all of the targets that support `cores`.
 
+An upcoming release will leave `cores` on as the default for all boards that support it, for now you need to choose it when you compile using the `-scheduler=cores` flag.
+
 Other RP2040 and RP2350 improvements include:
 
 * Support for the BOOTSEL button
@@ -78,9 +80,10 @@ Other RP2040 and RP2350 improvements include:
 * UART `SetFormat`, `SetBaudRate`, and `Configure` now do what you ask them to do
 * No more heap allocations during clock setup
 
-An upcoming release will leave the `cores` on as the default, for now you need to choose it when you compile using the `-scheduler=cores` flag.
-
 ## Old Boards, New Tricks
+
+![Freetronics EtherMega, an Arduino Mega 2560 compatible board, wired up for testing with TinyGo](./arduino-mega-2560.jpg)
+{.full-width}
 
 Not every board in your drawer is brand new, and that is more than fine with us.
 
