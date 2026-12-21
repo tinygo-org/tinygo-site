@@ -5,3 +5,4 @@ resources
 npm-debug.log
 .hugo_build.lock
 imports/stdlib.md.tmp
+static/.well-known/agent-skills

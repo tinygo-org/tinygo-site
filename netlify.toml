@@ -2,7 +2,7 @@
 
 # Default build settings
 [build]
-  command = "hugo"
+  command = "cd skills-gen && go run . && cd .. && hugo"
 
 # "production" environment specific build settings
 [build.environment]
@@ -20,6 +20,28 @@
   [headers.values]
     Cross-Origin-Opener-Policy = "same-origin"
     Cross-Origin-Embedder-Policy = "require-corp"
+
+# Agent skills, see https://github.com/cloudflare/agent-skills-discovery-rfc
+[[headers]]
+  for = "/.well-known/agent-skills/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/.well-known/agent-skills/*.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+
+[[headers]]
+  for = "/.well-known/agent-skills/*.tar.gz"
+  [headers.values]
+    Content-Type = "application/gzip"
+
+[[redirects]]
+  from = "/skills"
+  to = "https://github.com/tinygo-org/skills"
+  status = 301
 
 # Internal redirect for playground share URLs.
 [[redirects]]

@@ -1,3 +1,6 @@
 [submodule "static/playground"]
 	path = static/playground
 	url = https://github.com/tinygo-org/playground.git
+[submodule "imports/skills"]
+	path = imports/skills
+	url = https://github.com/tinygo-org/skills.git

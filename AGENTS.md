@@ -8,3 +8,6 @@ Generally omit extra redundant comments. If a comment is absolutely needed, alwa
 
 ## No coding tool attributions
 Never add "created by XXX" or any other attributions from coding tools to any PRs, issues, comments, or anywhere else.
+
+## Agent skills
+`imports/skills` is a submodule of https://github.com/tinygo-org/skills and `static/.well-known/agent-skills` is generated from it by `skills-gen`. Do not edit either here. Change the skills repo instead.
