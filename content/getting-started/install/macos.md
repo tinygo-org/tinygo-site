@@ -91,14 +91,16 @@ brew install avrdude
 
 ### Development Builds
 
-You can download the latest builds from the TinyGo `dev` branch where active development takes place.
+You can download the latest build from the TinyGo `dev` branch where active development takes place. These files are updated after every successful build of the `dev` branch.
 
-To obtain the binary, first go to the list of recent actions for the macOS build:
+For Apple Silicon:
 
-https://github.com/tinygo-org/tinygo/actions/workflows/build-macos.yml?query=branch%3Adev
+```shell
+curl -LO https://github.com/tinygo-org/tinygo/releases/download/dev-latest/tinygo-dev.darwin-arm64.tar.gz
+tar xvzf tinygo-dev.darwin-arm64.tar.gz
+export PATH=<extract location>/tinygo/bin:$PATH
+```
 
-Click on the link for the build you want to download. The most recent one is located at the top.
+For Intel, use `tinygo-dev.darwin-amd64.tar.gz` instead.
 
-Scroll down on that page to the "Artifacts" and click to download the file for your desired architecture. For example, `tinygo0.45.0-dev.darwin-arm64.tar.gz`
-
-Download and extract that to your desired location, and run it to try the latest features and fixes.
+The list of all files is on the [dev-latest](https://github.com/tinygo-org/tinygo/releases/tag/dev-latest) release page.

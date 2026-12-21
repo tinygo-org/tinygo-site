@@ -166,14 +166,8 @@ The board should restart and begin running your program.
 
 ### Development Builds
 
-You can download the latest builds from the TinyGo `dev` branch where active development takes place.
+You can download the latest build from the TinyGo `dev` branch where active development takes place. These files are updated after every successful build of the `dev` branch.
 
-To obtain the binary, first go to the list of recent actions for the Windows build:
+Download https://github.com/tinygo-org/tinygo/releases/download/dev-latest/tinygo-dev.windows-amd64.zip and install it as described in [Manual Install](#manual-install).
 
-https://github.com/tinygo-org/tinygo/actions/workflows/windows.yml?query=branch%3Adev
-
-Click on the link for the build you want to download. The most recent one is located at the top.
-
-Scroll down on that page to the "Artifacts" and click to download the file which will be named something similar to `tinygo0.45.0-dev.windows-amd64.zip`.
-
-Download and extract that to your desired location, and run it to try the latest features and fixes.
+The list of all files is on the [dev-latest](https://github.com/tinygo-org/tinygo/releases/tag/dev-latest) release page.

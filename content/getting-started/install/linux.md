@@ -134,14 +134,25 @@ This should allow you to flash TinyGo programs on an Arduino or other supported 
 
 ### Development Builds
 
-You can download the latest builds from the TinyGo `dev` branch where active development takes place.
+You can download the latest build from the TinyGo `dev` branch where active development takes place. These files are updated after every successful build of the `dev` branch.
 
-To obtain the binary, first go to the list of recent actions for the Linux build:
+For Ubuntu/Debian on AMD64:
 
-https://github.com/tinygo-org/tinygo/actions/workflows/linux.yml?query=branch%3Adev
+```shell
+wget https://github.com/tinygo-org/tinygo/releases/download/dev-latest/tinygo_dev_amd64.deb
+sudo dpkg -i tinygo_dev_amd64.deb
+```
 
-Click on the link for the build you want to download. The most recent one is located at the top.
+For Ubuntu/Debian on ARM64 or ARM, use `tinygo_dev_arm64.deb` or `tinygo_dev_armhf.deb` instead.
 
-Scroll down on that page to the "Artifacts" and click to download the file for your desired architecture, for example `tinygo0.45.0-dev.linux-amd64.tar.gz`.
+For other Linux distributions, download the tarball for your architecture and extract it:
 
-Download and extract that to your desired location, and run it to try the latest features and fixes.
+```shell
+wget https://github.com/tinygo-org/tinygo/releases/download/dev-latest/tinygo-dev.linux-amd64.tar.gz
+tar xvzf tinygo-dev.linux-amd64.tar.gz
+export PATH=<extract location>/tinygo/bin:$PATH
+```
+
+Replace `amd64` with `arm64` or `arm` for other architectures.
+
+The list of all files is on the [dev-latest](https://github.com/tinygo-org/tinygo/releases/tag/dev-latest) release page.
