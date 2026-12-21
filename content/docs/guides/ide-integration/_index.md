@@ -5,6 +5,26 @@ description: |
   TinyGo has some IDE support. This is how you can configure your IDE to recognize the machine package.
 ---
 
+### Using tinygo gopls
+
+The easiest way is to let TinyGo start gopls for you. Set the language server command of your editor to the following. Replace `pico` with your board.
+
+```bash
+tinygo gopls -target=pico
+```
+
+TinyGo sets `GOROOT`, `GOOS`, `GOARCH` and `GOFLAGS` for the target and then runs gopls. You do not need to update anything when you change your TinyGo version.
+
+To print these values for other tools, run `tinygo env -target=pico`. Add `-json` for JSON output.
+
+To look up the documentation for a board from the command line, use `tinygo doc`.
+
+```bash
+tinygo doc -target=pico machine.I2C0
+```
+
+### Setting the environment by hand
+
 IDEs need to have certain environment variables set before they work with TinyGo: `GOROOT` and `GOFLAGS`. You can determine the correct values from the `tinygo info` command (starting with TinyGo 0.15).
 
 To get the correct values for these flags, run the following command. Here it is for `microbit`, replace it with something else if you need it.

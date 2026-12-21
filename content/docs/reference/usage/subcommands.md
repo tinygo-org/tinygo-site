@@ -92,6 +92,29 @@ indicate end-of-line. You may be able to get around this problem by hitting
 ### gdb
 Compile the program, optionally flash it to a microcontroller if it is a remote target, and drop into a GDB shell. From there you can set breakpoints, start the program with `run` or `continue` (`run` for a local program, `continue` for on-chip debugging), single-step, show a backtrace, break and resume the program with Ctrl-C/`continue`, etc. You may need to install extra tools (like `openocd` and `arm-none-eabi-gdb`) to be able to do this. Also, you may need a dedicated debugger to be able to debug certain boards if no debugger is integrated. Some boards (like the BBC micro:bit and most professional evaluation boards) have an integrated debugger.
 
+### doc
+Show the documentation for a package or symbol as TinyGo sees it for the selected target. Packages load with the target build tags, so the `machine` package shows the pins and peripherals of that board. Plain `go doc` ignores build tags and cannot do this.
+
+```
+tinygo doc -target=pico machine
+tinygo doc -target=pico machine.I2C0
+tinygo doc -target=pico machine.I2C.Configure
+```
+
+`-all`: Show all documentation for the package.
+
+`-short`: Show one line for each symbol.
+
+### gopls
+Start [gopls](https://go.dev/gopls/) with `GOROOT`, `GOOS`, `GOARCH` and `GOFLAGS` set for the selected target. Use it as the language server command in your editor to get completion and errors for that board. Arguments after the TinyGo flags go to gopls. Put `--` before gopls flags.
+
+```
+tinygo gopls -target=pico
+tinygo gopls -target=pico check main.go
+```
+
+gopls must be installed with `go install golang.org/x/tools/gopls@latest`.
+
 ### clean
 Clean the cache directory, normally stored in `$HOME/.cache/tinygo`. This is not normally needed.
 
@@ -103,3 +126,11 @@ Print the version of the command and the version of the used `$GOROOT`.
 
 ### env
 Print a list of environment variables that affect TinyGo (as a shell script). If one or more variable names are given as arguments, env prints the value of each on a new line.
+
+With `-target`, env prints the Go tool environment for that target instead. Use it to set up gopls or other Go tools by hand. Add `-json` for JSON output.
+
+```
+tinygo env -target=pico
+tinygo env -target=pico -json
+tinygo env -target=pico GOROOT
+```
