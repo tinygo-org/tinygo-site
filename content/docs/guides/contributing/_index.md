@@ -7,6 +7,8 @@ description: >
 
 Thank you for your interest in improving TinyGo.
 
+Please read our [AI Tool Policy](./ai-tool-use.md) before proceeding, if you intend to use such tools. Otherwise, just read on!
+
 We would like your help to make this project better, so we appreciate any contributions. See if one of the following descriptions matches your situation:
 
 ### New to TinyGo
