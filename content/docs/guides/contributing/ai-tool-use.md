@@ -54,6 +54,10 @@ If a contributor repeatedly fails to make their changes meaningfully less extrac
 
 Artificial intelligence systems raise many questions around copyright that have yet to be answered. The TinyGo team's policy on AI tools is that contributors are responsible for ensuring that they have the right to contribute code under the terms of our license, typically meaning that either they, their employer, or their collaborators hold the copyright. Using AI tools to regenerate copyrighted material does not remove the copyright, and contributors are responsible for ensuring that such material does not appear in their contributions. Contributions found to violate this policy will be removed just like any other offending contribution.
 
+## Skills for Contributors
+
+If you use a coding agent to work on TinyGo itself, we have [agent skills for contributors](https://github.com/tinygo-org/skills/tree/main/contributing) that cover our contribution rules, building and testing TinyGo, adding boards, and preparing issues and pull requests. This policy still applies when you use them.
+
 ## Exceptions
 
 While this policy captures the general rules on using AI tools in the TinyGo, there are circumstances in which a more nuanced approach is needed. The TinyGo Core Team, under whose purview this policy falls, might grant exceptions explicitly, or implicitly allow practices to continue that don't fully align with the requirements described here.
