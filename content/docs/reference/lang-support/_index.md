@@ -33,11 +33,10 @@ Careful design may avoid memory allocations in main loops where they can reduce 
 
 ## `recover` builtin
 
-The `recover` builtin is supported on most architectures, with the notable exception of WebAssembly. For WebAssembly, we need the [exception handling proposal](https://webassembly.org/roadmap/) which is implemented in browsers but is not implemented in many WASI runtimes.
+The `recover` builtin is supported on all architectures, including WebAssembly. On WebAssembly it works with the default Asyncify scheduler. With `-scheduler=none`, it needs `-panic-unwind=explicit`.
 
-On architectures where `recover` is not implemented, a panic will always exit the program without running any deferred functions.
+Runtime panics like divide by zero, nil pointer dereferences, and out of range indexes can be recovered from. Out of memory and other fatal errors cannot.
 
-Some notes on `recover` support in TinyGo:
+`-panic-unwind=none` turns off `recover` for smaller and faster code. A panic then always exits the program without running any deferred functions.
 
-  * We don't follow the Go language specification to the letter, in particular `recover()` also returns a value in functions that aren't directly called by `defer` (meaning, it returns a value inside a function that is called by a deferred function). In practice, this happens very rarely. This inconsistency should eventually be fixed.
-  * Runtime panics can currently not be recovered from. This includes things like divide-by-zero and nil pointer dereferences, which are used in some standard library tests.
+We don't follow the Go language specification to the letter. In particular, `recover()` also returns a value in functions that aren't directly called by `defer` (meaning, it returns a value inside a function that is called by a deferred function). In practice, this happens very rarely. This inconsistency should eventually be fixed.
