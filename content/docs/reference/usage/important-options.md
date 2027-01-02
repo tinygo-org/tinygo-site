@@ -25,6 +25,9 @@ Output filename, see the ``build`` command.
   - `-target=cortex-m-qemu`  
     Run on a Stellaris LM3S as emulated by QEMU. This is mostly useful for testing.
 
+  - `-target=pico-rp2040js`  
+    Run Raspberry Pi Pico programs in the [rp2040js](../../microcontrollers/featured/pico/#running-in-an-emulator) emulator.
+
   - `-target=uefi-amd64`  
     Compile programs into [UEFI applications](../../../guides/uefi/) that the firmware starts before an operating system.
 

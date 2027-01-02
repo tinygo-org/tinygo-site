@@ -164,6 +164,18 @@ Now you can flash your Arduino Nano33 board like this:
 
 The board should restart and begin running your program.
 
+### RP2040 Emulator
+
+TinyGo can run programs for the Raspberry Pi Pico in the [rp2040js](https://github.com/wokwi/rp2040js) emulator. You do not need a board.
+
+Install [Node.js](https://nodejs.org/en/download) version 18 or above. Then install rp2040js:
+
+```shell
+> npm install -g rp2040js
+```
+
+See [Running in an emulator](../../../docs/reference/microcontrollers/featured/pico/#running-in-an-emulator) to run a program.
+
 ### Development Builds
 
 You can download the latest build from the TinyGo `dev` branch where active development takes place. These files are updated after every successful build of the `dev` branch.

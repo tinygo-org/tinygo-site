@@ -73,6 +73,26 @@ The Pico comes with the [UF2 bootloader](https://github.com/Microsoft/uf2) alrea
 
 - The Pico board should restart and then begin running your program.
 
+### Running in an emulator
+
+TinyGo can run Pico programs in the [rp2040js](https://github.com/wokwi/rp2040js) emulator. Install it with `npm install -g rp2040js`.
+
+- Run a program with this command:
+
+    ```shell
+    tinygo run -target=pico-rp2040js examples/serial
+    ```
+
+    This example does not end. Press Ctrl-C to stop it.
+
+- Run the tests of a package with this command:
+
+    ```shell
+    tinygo test -target=pico-rp2040js container/heap
+    ```
+
+The emulator prints the output of `UART0`. It runs one core, so `-scheduler=cores` does not work. Programs cannot write to flash.
+
 ### Troubleshooting
 
 Any troubleshooting tips go here.
